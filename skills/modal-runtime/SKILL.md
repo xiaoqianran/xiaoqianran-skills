@@ -53,5 +53,6 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 - 用 `modal/base/windows-server:latest` 创建 Windows Server 2025 microVM；脚本 [computer_use_windows_desktop.py](scripts/computer_use_windows_desktop.py) 首次安装 TightVNC + Python + websockify + Pillow/pyautogui + noVNC，发布命名镜像 `modal-windows-vnc:v1` 后复用。
 - 无内置桌面 UI：入口运行 TightVNC（5900）+ websockify/noVNC（6080），用 `sandbox.create_connect_token(port=6080)` 生成 `vnc.html?autoconnect=1&resize=scale&show_dot=true&_modal_connect_token=...`；VNC 密码 `modalvnc`。
 - 必配：`HKLM:\SOFTWARE\TightVNC\Server\AllowLoopback=1` 并重启 `tvnserver`（否则报 loopback denied）；链接加 `show_dot=true` 解决 TightVNC 初始不发送光标。
+- 剪贴板：脚本向 noVNC 的 `app/ui.js` 注入两个按钮——「发送本机剪贴板」（`navigator.clipboard.readText()` 后 `UI.rfb.clipboardPasteFrom`）和「复制远端到本机」（`navigator.clipboard.writeText`）；浏览器需 HTTPS + 用户授权。
 - 操作经 `Sandbox.exec` 调 `C:\agent\desktop.py`：截图（base64 PNG）、click/move/scroll/drag/type_text/press_key/launch/wait；`exec` 启动的后台进程随其退出，持久应用用入口或计划任务。
 - 限制：仅 x86_64、无 GPU、仅 Sandboxes（不支持 Functions/Classes/Endpoints）、无目录快照、内存最小 2048 MiB、磁盘 512 GiB。
