@@ -1,0 +1,48 @@
+---
+name: modal-runtime
+description: 优化 Modal 云平台的运行效率、稳定性和成本。用于 Modal CLI/SDK、Image 构建与层缓存、CPU/GPU 资源选择、云区域、RPC、Functions/Servers/Sandboxes/Clusters 与容器调度、HF/Xet 并行下载、Volume V2 与发布、跨容器文件缓存、CPU/GPU Memory Snapshot、弹性扩缩容、任务恢复、CPU 独立交付、HF/R2 传输、资源释放、可观测性、账单和平台基准实验。优先复用已授权 CNB 环境，按用户要求可使用 PC2。适用于任何运行在 Modal 的模型或计算任务；不负责 vLLM/SGLang/ComfyUI 引擎内部算法、量化、KV Cache、推测解码、CUDA Graph shape 或算子调优，这些交给专项 Skill。
+---
+
+# Modal Runtime — 平台工程
+
+## 1. 边界与执行授权
+- 仅优化 Modal 平台可控因素及其与业务的接口。引擎参数、模型版本、精度和质量固定为对照条件；引擎内部阶段可用于定位平台瓶颈，但不在此 Skill 给出调参配方。需要引擎专项优化时交给对应 Skill，保留相同 Modal 环境进行验收。
+- 优先 CNB 已授权 CLI/SDK；按用户要求使用 PC2 等主机。通过 NexusDock/AgentDock 发现节点、workspace_context 和已有任务；不硬编码账号/路径。先读项目规则、当前配置、锁文件和实验，区分历史与现行配置。
+- 预检 `modal --version`、`modal profile current`、`modal app list --json`、`modal container list --json`、`modal volume list` 及已安装版本 help。确认 workspace/environment、资源归属。状态/续跑查原 App/call/container/receipt，不启动新 GPU，不泄露凭据。
+- 源码审计、离线预览、认证检查不授权付费资源。明确 GPU/CPU/RAM、并发上限、超时、预计费用、构建/存储成本和结束条件。超时不是费用上限。未经授权不扩容、切换 GPU/profile、创建 Volume、下载权重或部署。
+- 查对应主题的官方 SDK 签名、guide、changelog、官方示例和历史证据；优先实际安装版本与账户能力。官方 [Modal Skill](https://github.com/modal-labs/modal-client/blob/main/py/modal/skills/modal/SKILL.md) 是 API 基础知识，本 Skill 是平台优化决策与实测证据补充，不替代它。官方生产规模、客户自报、文档能力、自己实测、研究假设分别标记。
+
+## 2. 平台优化工作流
+1. **基线**：固定业务 workload/model revision/engine/image/quality，测控制面、排队、Image build/pull、容器 entry、应用初始化、首业务、热态、commit、交付、缩容尾部及累计资源秒数。独立阶段不可与嵌套 span 重复相加。
+2. **Image**：固定依赖，复用长期依赖层，隔离架构相关 Wheel 与常变代码。能在 CPU 构建则不占 GPU；GPU 构建/验证限必要步骤。精确传输源文件，不上传整个仓库或秘密。验证实际解释器、二进制 ABI 和真实最小功能。
+3. **模型准备**：CPU 下载并验证固定 revision/组件；优先已验证 Volume、`modal-benchmark` Native Xet；缺失任务动态领取、批量 commit、独立回读再发布 ready。公开模型默认匿名；门禁显式授权。GPU 不重复下载/物化权重。
+4. **跨容器缓存**：区分 Volume 权重、宿主页缓存、文件级编译缓存、进程状态、Modal Memory Snapshot。用兼容性指纹、实际命中回执、独立容器验证；缓存存在不等于命中，新容器不等于后端冷。避免重复写入/全量复制；保留原生验证。
+5. **执行与扩缩容**：按工作负载选择 Function/Class、Server、Sandbox 或 Cluster；请求路由区域与计算区域分开，先做小载荷 RPC 与批处理对照。实验默认 `modal run` / `with app.run()`（main guard），单卡 min=0/max=1、短 scaledown、明确 timeout/retries=0。一次有界调用完成兼容热态试验；持久服务仅按请求部署。控制面/CPU 状态查询不触发 GPU health。扩容按剩余工作、启动延迟、费用、实际容器重叠判断；租约、原值及回退核验不可省略。
+6. **Snapshot**：使用独立、授权的部署（官方 Memory Snapshot 需要部署）；按业务与硬件实测 off/on × warmup off/on；记录捕获、恢复、miss、自然缩容、首业务、热态、资源秒数。CPU snapshot 不保存 GPU 权重；不能将 post hook 耗时当完整 restore。引擎内部 warmup 内容由专项 Skill 确定；固定正式业务质量。
+7. **任务与交付**：冻结 intent/attempt、记录 call/receipt；不确定提交先查询而非重发。原始产物先 commit，再发布校验凭证并独立回读。大结果走 Volume/HF/R2，小指标直接 JSON；CPU 独立完成传输、归档、衍生和恢复，不让 GPU 等待外部网络。交付失败不重新推理。
+8. **释放**：实验归档后退出 App context；授权取消仅针对精确所属 App ID。核对终态与所属容器均退出；查询失败报告未知，不盲目补开。部署服务 scale-to-zero 与停止部署分开；不影响其他任务，不删共享缓存。
+
+## 3. 默认决策与反例
+- 选 GPU 比较同质量单位产出总费用，先通过真实硬件/兼容性门禁；不按单价或 GPU 名称排序。单卡算子研究交给专项 Skill。Modal 节点 CPU/RAM/PCIe/后端存储可能不同。
+- Native Xet 为历史稳健基线；不要默认强制云厂商/区域、更多 Worker、Range 接管或慢节点替换。按缺失文件、启动成本、吞吐、区域倍率和实测决定；包默认与应用配置分开。
+- Volume V2 适合并行发布但不保证读速优于 V1。不同 writer 用独立路径；Volume 不是事务/分布式锁。关闭文件再 commit/reload；失败/丢回复重新核验，不合并有因果依赖的屏障。
+- 磁盘缓存跨容器复用与 Snapshot 是不同机制；只因某个引擎阶段缩短不能宣称 Modal 冷启动或费用下降。优先实测完整请求和资源占用。
+- Functions 的排队/retry 与 Servers 的 503/429、应用层重试不同；best-effort affinity 不保证正确性，sticky session 不等于持久存储。GPU Cluster 的容器数按 cluster size 计。
+- 并发 HTTP、多个容器与真实并行工作分开；健康/模型查询可能触发 GPU 或刷新 idle。禁止为监控而保活。临时 autoscaler override 无可靠服务器 TTL 时硬终止可能残留，需恢复并核验。
+
+## 4. 按需加载（不全读）
+| 任务 | 参考 |
+|---|---|
+| CLI/SDK、RPC、区域、执行原语、停止 | [runtime.md](references/runtime.md) |
+| HF/Xet、Worker、Volume/ImageFS/对象存储 | [model-storage.md](references/model-storage.md) |
+| Image、Wheel、CPU/GPU、Cluster/RDMA | [image-gpu.md](references/image-gpu.md) |
+| 硬件 probe 与平台迁移验证 | [gpu-validation.md](references/gpu-validation.md) |
+| Modal 冷启动、跨容器缓存、Snapshot | [cold-start.md](references/cold-start.md) |
+| Functions/Servers/Sandboxes、扩缩容、恢复、交付 | [serving-delivery.md](references/serving-delivery.md) |
+| 官方/企业/自有证据及缺口 | [project-evidence.md](references/project-evidence.md) |
+| 设计、计时、可观测性、成本与数据查询 | [benchmarking.md](references/benchmarking.md)、[benchmark-data.csv](references/benchmark-data.csv) |
+
+## 5. 验收与报告
+- 记录 source/config/image/model revision、workspace（无凭据）、实际硬件/driver、App/call/container/capture ID、资源配置、原始日志、分段时延、独立样本数、质量、费用或估算、产物凭证与释放状态。
+- 区分官方量化实验、官方生产统计、客户自报、文档能力、历史自有实测、本地实测、模拟、费用估算和待验证假设。只复用同口径历史数据；不因单轮胜出改通用默认。无新假设不重复花钱。引擎性能数据不作为平台归因证明。
+- `scripts/t4_smoke.py` 可选单卡硬件探针，仅获明确付费 GPU 授权后运行；无下载、部署、创建卷。 `python -m unittest discover -s scripts -p 'test_*.py'` 仅验证本地解析，不代表真实 GPU 测试。
