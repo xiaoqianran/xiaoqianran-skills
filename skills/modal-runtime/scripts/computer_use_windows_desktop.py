@@ -87,8 +87,8 @@ CLIPBOARD_BRIDGE_JS = r"""/* MODAL_CLIPBOARD_BRIDGE_START */
       b.style.cssText = "padding:5px 8px;cursor:pointer;border:1px solid #888;border-radius:4px;background:#2b2b2b;color:#eee;";
       return b;
     };
-    const send = btn("发送本机剪贴板", "Read local clipboard and send to sandbox");
-    const copy = btn("复制远端到本机", "Copy sandbox clipboard to local clipboard");
+    const send = btn("\u53d1\u9001\u672c\u673a\u526a\u8d34\u677f", "Read local clipboard and send to sandbox");
+    const copy = btn("\u590d\u5236\u8fdc\u7aef\u5230\u672c\u673a", "Copy sandbox clipboard to local clipboard");
     const status = document.createElement("div"); status.style.cssText = "font-size:12px;opacity:0.85;min-height:1.2em;word-break:break-all;";
     const ta = () => document.getElementById("noVNC_clipboard_text");
     send.onclick = async (e) => {
@@ -146,9 +146,12 @@ Remove-Item -Force C:\tightvnc.msi, C:\python-installer.exe, C:\novnc.zip
 
 CLIPBOARD_PATCH_PS = (
     "New-Item -ItemType Directory -Force -Path C:\\agent | Out-Null; "
-    "[IO.File]::WriteAllBytes('C:\\agent\\clipboard_bridge.js', [Convert]::FromBase64String('" + _b64(CLIPBOARD_BRIDGE_JS) + "')); "
-    "$ui = 'C:\\novnc\\app\\ui.js'; "
-    "if ((Get-Content -Raw -Path $ui) -notmatch 'MODAL_CLIPBOARD_BRIDGE_START') { Add-Content -Path $ui -Value (Get-Content -Raw -Path 'C:\\agent\\clipboard_bridge.js') -Encoding UTF8 }"
+    "$js = 'C:\\agent\\clipboard_bridge.js'; $ui = 'C:\\novnc\\app\\ui.js'; "
+    "[IO.File]::WriteAllBytes($js, [Convert]::FromBase64String('" + _b64(CLIPBOARD_BRIDGE_JS) + "')); "
+    "$enc = New-Object System.Text.UTF8Encoding($false); "
+    "$b = [IO.File]::ReadAllText($js, $enc); $t = [IO.File]::ReadAllText($ui, $enc); "
+    "$i = $t.IndexOf('/* MODAL_CLIPBOARD_BRIDGE_START */'); if ($i -ge 0) { $t = $t.Substring(0, $i) }; "
+    "[IO.File]::WriteAllText($ui, $t.TrimEnd() + \"`n`n\" + $b, $enc)"
 )
 
 
@@ -187,7 +190,9 @@ def start_desktop() -> modal.Sandbox:
     sb.wait_until_ready(timeout=3 * MINUTES)
     # 允许 websockify 通过 loopback 连 TightVNC，并注入剪贴板按钮
     _ps(sb, "New-ItemProperty -Path 'HKLM:\\SOFTWARE\\TightVNC\\Server' -Name 'AllowLoopback' -Value 1 "
-            "-PropertyType DWord -Force | Out-Null; Restart-Service tvnserver; " + CLIPBOARD_PATCH_PS)
+            "-PropertyType DWord -Force | Out-Null; Restart-Service tvnserver; Start-Sleep -Milliseconds 800; "
+            "Get-Process tvnserver -ErrorAction SilentlyContinue | Where-Object { $_.SessionId -ne 0 } | "
+            "Stop-Process -Force -ErrorAction SilentlyContinue; " + CLIPBOARD_PATCH_PS)
     return sb
 
 
