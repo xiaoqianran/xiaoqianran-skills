@@ -10,7 +10,8 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 - 优先 CNB 已授权 CLI/SDK；按用户要求使用 PC2 等主机。通过 NexusDock/AgentDock 发现节点、workspace_context 和已有任务；不硬编码账号/路径。先读项目规则、当前配置、锁文件和实验，区分历史与现行配置。
 - 预检 `modal --version`、`modal profile current`、`modal app list --json`、`modal container list --json`、`modal volume list` 及已安装版本 help。确认 workspace/environment、资源归属。状态/续跑查原 App/call/container/receipt，不启动新 GPU，不泄露凭据。
 - 源码审计、离线预览、认证检查不授权付费资源。明确 GPU/CPU/RAM、并发上限、超时、预计费用、构建/存储成本和结束条件。超时不是费用上限。未经授权不扩容、切换 GPU/profile、创建 Volume、下载权重或部署。
-- 查官方文档前先读 Modal 的 docs 索引 `llms.txt`（https://modal.com/docs/llms.txt），用它定位对应主题的 SDK 签名、guide、changelog、官方示例页面，再按需取详情；离线可用镜像仓库 `xiaoqianran/modal-docs`。同时查对应主题的官方 SDK 签名、guide、changelog、官方示例和历史证据；优先实际安装版本与账户能力。官方 [Modal Skill](https://github.com/modal-labs/modal-client/blob/main/py/modal/skills/modal/SKILL.md) 是 API 基础知识，本 Skill 是平台优化决策与实测证据补充，不替代它。官方生产规模、客户自报、文档能力、自己实测、研究假设分别标记。
+- 查询 Modal 官方文档时，必须先读取 docs 索引 [llms.txt](https://modal.com/docs/llms.txt)：它是 Modal 官方文档的总目录与入口清单，包含各主题页面的标题、链接和简介。先通过索引定位与当前问题对应的 SDK 签名、guide、changelog、示例等具体页面，再按需读取该页面正文，不要盲目猜测文档路径或整站抓取。无法访问外网时使用镜像仓库 `xiaoqianran/modal-docs`，其内容为同一来源的 `llms.txt` 与文档索引。
+- 文档内容与本地实际安装的 Modal SDK/CLI 版本及账户能力冲突时，以实际安装版本和账户能力为准；在线文档用于确认最新签名、限制与官方能力，不替代本地 probe 和实测证据。官方 [Modal Skill](https://github.com/modal-labs/modal-client/blob/main/py/modal/skills/modal/SKILL.md) 是 API 基础知识，本 Skill 是平台优化决策与实测证据补充，不替代它。官方生产规模、客户自报、文档能力、自己实测、研究假设分别标记。
 
 ## 2. 平台优化工作流
 1. **基线**：固定业务 workload/model revision/engine/image/quality，测控制面、排队、Image build/pull、容器 entry、应用初始化、首业务、热态、commit、交付、缩容尾部及累计资源秒数。独立阶段不可与嵌套 span 重复相加。
