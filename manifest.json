@@ -4,7 +4,6 @@
   "owner": "xiaoqianran",
   "visibility": "public",
   "scope": "user-authored GPT custom Skills only",
-  "skill_count": 7,
   "skills": [
     {
       "id": "t4-optimization",
@@ -17,7 +16,7 @@
     {
       "id": "modal-runtime",
       "display_name": "Modal Runtime",
-      "description": "Manage the lifecycle and execution of Modal Apps and Functions; optimize deployment, GPU resources, snapshots, caching and release.",
+      "description": "Manage the lifecycle and execution of Modal Apps and Functions; optimize deployment, GPU resources, snapshots, caching, release, and Windows Sandbox desktops with noVNC/computer-use.",
       "path": "skills/modal-runtime",
       "gpt_export": "skill(20261212-194145).zip",
       "gpt_export_sha256": "fe5a6776e856b69021d062fc78eb453d7a44877c22ba702fa43487cd85e28dac"

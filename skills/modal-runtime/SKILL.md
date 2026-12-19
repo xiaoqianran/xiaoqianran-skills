@@ -1,6 +1,6 @@
 ---
 name: modal-runtime
-description: 优化 Modal 云平台的运行效率、稳定性和成本。用于 Modal CLI/SDK、Image 构建与层缓存、CPU/GPU 资源选择、云区域、RPC、Functions/Servers/Sandboxes/Clusters 与容器调度、HF/Xet 并行下载、Volume V2 与发布、跨容器文件缓存、CPU/GPU Memory Snapshot、弹性扩缩容、任务恢复、CPU 独立交付、HF/R2 传输、资源释放、可观测性、账单和平台基准实验。优先复用已授权 CNB 环境，按用户要求可使用 PC2。适用于任何运行在 Modal 的模型或计算任务；不负责 vLLM/SGLang/ComfyUI 引擎内部算法、量化、KV Cache、推测解码、CUDA Graph shape 或算子调优，这些交给专项 Skill。
+description: 优化 Modal 云平台的运行效率、稳定性和成本。用于 Modal CLI/SDK、Image 构建与层缓存、CPU/GPU 资源选择、云区域、RPC、Functions/Servers/Sandboxes/Clusters 与容器调度、HF/Xet 并行下载、Volume V2 与发布、跨容器文件缓存、CPU/GPU Memory Snapshot、弹性扩缩容、任务恢复、CPU 独立交付、HF/R2 传输、资源释放、可观测性、账单和平台基准实验。Windows Sandbox 的 Windows Server 2025 桌面、noVNC 实时查看与 computer-use 控制。优先复用已授权 CNB 环境，按用户要求可使用 PC2。适用于任何运行在 Modal 的模型或计算任务；不负责 vLLM/SGLang/ComfyUI 引擎内部算法、量化、KV Cache、推测解码、CUDA Graph shape 或算子调优，这些交给专项 Skill。
 ---
 
 # Modal Runtime — 平台工程
@@ -48,3 +48,10 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 - 记录 source/config/image/model revision、workspace（无凭据）、实际硬件/driver、App/call/container/capture ID、资源配置、原始日志、分段时延、独立样本数、质量、费用或估算、产物凭证与释放状态。
 - 区分官方量化实验、官方生产统计、客户自报、文档能力、历史自有实测、本地实测、模拟、费用估算和待验证假设。只复用同口径历史数据；不因单轮胜出改通用默认。无新假设不重复花钱。引擎性能数据不作为平台归因证明。
 - `scripts/t4_smoke.py` 可选单卡硬件探针，仅获明确付费 GPU 授权后运行；无下载、部署、创建卷。 `python -m unittest discover -s scripts -p 'test_*.py'` 仅验证本地解析，不代表真实 GPU 测试。
+
+## 6. Windows Sandbox 桌面（按需）
+- 用 `modal/base/windows-server:latest` 创建 Windows Server 2025 microVM；脚本 [computer_use_windows_desktop.py](scripts/computer_use_windows_desktop.py) 首次安装 TightVNC + Python + websockify + Pillow/pyautogui + noVNC，发布命名镜像 `modal-windows-vnc:v1` 后复用。
+- 无内置桌面 UI：入口运行 TightVNC（5900）+ websockify/noVNC（6080），用 `sandbox.create_connect_token(port=6080)` 生成 `vnc.html?autoconnect=1&resize=scale&show_dot=true&_modal_connect_token=...`；VNC 密码 `modalvnc`。
+- 必配：`HKLM:\SOFTWARE\TightVNC\Server\AllowLoopback=1` 并重启 `tvnserver`（否则报 loopback denied）；链接加 `show_dot=true` 解决 TightVNC 初始不发送光标。
+- 操作经 `Sandbox.exec` 调 `C:\agent\desktop.py`：截图（base64 PNG）、click/move/scroll/drag/type_text/press_key/launch/wait；`exec` 启动的后台进程随其退出，持久应用用入口或计划任务。
+- 限制：仅 x86_64、无 GPU、仅 Sandboxes（不支持 Functions/Classes/Endpoints）、无目录快照、内存最小 2048 MiB、磁盘 512 GiB。
