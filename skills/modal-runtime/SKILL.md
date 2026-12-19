@@ -10,7 +10,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 - 优先 CNB 已授权 CLI/SDK；按用户要求使用 PC2 等主机。通过 NexusDock/AgentDock 发现节点、workspace_context 和已有任务；不硬编码账号/路径。先读项目规则、当前配置、锁文件和实验，区分历史与现行配置。
 - 预检 `modal --version`、`modal profile current`、`modal app list --json`、`modal container list --json`、`modal volume list` 及已安装版本 help。确认 workspace/environment、资源归属。状态/续跑查原 App/call/container/receipt，不启动新 GPU，不泄露凭据。
 - 源码审计、离线预览、认证检查不授权付费资源。明确 GPU/CPU/RAM、并发上限、超时、预计费用、构建/存储成本和结束条件。超时不是费用上限。未经授权不扩容、切换 GPU/profile、创建 Volume、下载权重或部署。
-- 查对应主题的官方 SDK 签名、guide、changelog、官方示例和历史证据；优先实际安装版本与账户能力。官方 [Modal Skill](https://github.com/modal-labs/modal-client/blob/main/py/modal/skills/modal/SKILL.md) 是 API 基础知识，本 Skill 是平台优化决策与实测证据补充，不替代它。官方生产规模、客户自报、文档能力、自己实测、研究假设分别标记。
+- 查官方文档前先读 Modal 的 docs 索引 `llms.txt`（https://modal.com/docs/llms.txt），用它定位对应主题的 SDK 签名、guide、changelog、官方示例页面，再按需取详情；离线可用镜像仓库 `xiaoqianran/modal-docs`。同时查对应主题的官方 SDK 签名、guide、changelog、官方示例和历史证据；优先实际安装版本与账户能力。官方 [Modal Skill](https://github.com/modal-labs/modal-client/blob/main/py/modal/skills/modal/SKILL.md) 是 API 基础知识，本 Skill 是平台优化决策与实测证据补充，不替代它。官方生产规模、客户自报、文档能力、自己实测、研究假设分别标记。
 
 ## 2. 平台优化工作流
 1. **基线**：固定业务 workload/model revision/engine/image/quality，测控制面、排队、Image build/pull、容器 entry、应用初始化、首业务、热态、commit、交付、缩容尾部及累计资源秒数。独立阶段不可与嵌套 span 重复相加。
@@ -33,6 +33,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 ## 4. 按需加载（不全读）
 | 任务 | 参考 |
 |---|---|
+| 官方文档索引（llms.txt，按主题定位后读取） | https://modal.com/docs/llms.txt（镜像：`xiaoqianran/modal-docs`） |
 | CLI/SDK、RPC、区域、执行原语、停止 | [runtime.md](references/runtime.md) |
 | HF/Xet、Worker、Volume/ImageFS/对象存储 | [model-storage.md](references/model-storage.md) |
 | Image、Wheel、CPU/GPU、Cluster/RDMA | [image-gpu.md](references/image-gpu.md) |
