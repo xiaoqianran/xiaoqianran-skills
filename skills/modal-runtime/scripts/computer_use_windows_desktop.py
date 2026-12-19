@@ -213,6 +213,87 @@ Set-Location C:\
 """
 
 
+CLIPBOARD_BRIDGE_JS = r"""/* MODAL_CLIPBOARD_BRIDGE_START */
+function modalSetupClipboardBridge() {
+    const panel = document.getElementById("noVNC_clipboard");
+    if (!panel || document.getElementById("modal_clipboard_bridge")) {
+        return;
+    }
+    const wrap = document.createElement("div");
+    wrap.id = "modal_clipboard_bridge";
+    wrap.style.cssText = "margin-top:8px;display:flex;flex-direction:column;gap:6px;";
+    const btnStyle = "padding:5px 8px;cursor:pointer;border:1px solid #888;border-radius:4px;background:#2b2b2b;color:#eee;";
+    const sendBtn = document.createElement("button");
+    sendBtn.type = "button";
+    sendBtn.textContent = "\u53d1\u9001\u672c\u673a\u526a\u8d34\u677f";
+    sendBtn.title = "Read local clipboard and send to sandbox";
+    sendBtn.style.cssText = btnStyle;
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "\u590d\u5236\u8fdc\u7aef\u5230\u672c\u673a";
+    copyBtn.title = "Copy sandbox clipboard to local clipboard";
+    copyBtn.style.cssText = btnStyle;
+    const status = document.createElement("div");
+    status.style.cssText = "font-size:12px;opacity:0.85;min-height:1.2em;word-break:break-all;";
+
+    sendBtn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!UI.rfb || !UI.connected) {
+            status.textContent = "noVNC not connected";
+            return;
+        }
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+            status.textContent = "Browser does not support clipboard.readText (requires HTTPS)";
+            return;
+        }
+        try {
+            const text = await navigator.clipboard.readText();
+            if (!text) {
+                status.textContent = "Local clipboard is empty";
+                return;
+            }
+            document.getElementById("noVNC_clipboard_text").value = text;
+            UI.rfb.clipboardPasteFrom(text);
+            status.textContent = "Sent to sandbox (" + text.length + " chars)";
+        } catch (err) {
+            status.textContent = "Read failed: " + err.name + " (allow clipboard permission)";
+        }
+    });
+
+    copyBtn.addEventListener("click", async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const text = document.getElementById("noVNC_clipboard_text").value;
+        if (!text) {
+            status.textContent = "Sandbox clipboard is empty (copy in sandbox first)";
+            return;
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            status.textContent = "Browser does not support clipboard.writeText";
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            status.textContent = "Copied to local clipboard (" + text.length + " chars)";
+        } catch (err) {
+            status.textContent = "Copy failed: " + err.name;
+        }
+    });
+
+    wrap.appendChild(sendBtn);
+    wrap.appendChild(copyBtn);
+    wrap.appendChild(status);
+    panel.appendChild(wrap);
+}
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", modalSetupClipboardBridge);
+} else {
+    modalSetupClipboardBridge();
+}
+/* MODAL_CLIPBOARD_BRIDGE_END */"""
+
+
 def _b64(text: str) -> str:
     return base64.b64encode(text.encode("utf-8")).decode("ascii")
 
@@ -247,6 +328,9 @@ Remove-Item -Recurse -Force C:\novnc-extract
 # --- helper scripts ---
 [IO.File]::WriteAllBytes('C:\agent\desktop.py', [Convert]::FromBase64String('__DESKTOP_B64__'))
 [IO.File]::WriteAllBytes('C:\agent\start_viewer.ps1', [Convert]::FromBase64String('__VIEWER_B64__'))
+[IO.File]::WriteAllBytes('C:\agent\clipboard_bridge.js', [Convert]::FromBase64String('__CLIPBOARD_B64__'))
+$uiPath = 'C:\novnc\app\ui.js'
+if ((Get-Content -Raw -Path $uiPath) -notmatch 'MODAL_CLIPBOARD_BRIDGE_START') { Add-Content -Path $uiPath -Value (Get-Content -Raw -Path 'C:\agent\clipboard_bridge.js') -Encoding UTF8 }
 
 # --- cleanup installers ---
 Remove-Item -Force C:\tightvnc.msi, C:\python-installer.exe, C:\novnc.zip
@@ -255,6 +339,16 @@ INSTALL_SCRIPT = (
     INSTALL_SCRIPT.replace("__VNC_PASSWORD__", VNC_PASSWORD)
     .replace("__DESKTOP_B64__", _b64(DESKTOP_PY_SOURCE))
     .replace("__VIEWER_B64__", _b64(VIEWER_PS1))
+    .replace("__CLIPBOARD_B64__", _b64(CLIPBOARD_BRIDGE_JS))
+)
+
+CLIPBOARD_PATCH_PS = (
+    "New-Item -ItemType Directory -Force -Path C:\\agent | Out-Null; "
+    "[IO.File]::WriteAllBytes('C:\\agent\\clipboard_bridge.js', [Convert]::FromBase64String('"
+    + _b64(CLIPBOARD_BRIDGE_JS)
+    + "')); $uiPath = 'C:\\novnc\\app\\ui.js'; "
+    "if ((Get-Content -Raw -Path $uiPath) -notmatch 'MODAL_CLIPBOARD_BRIDGE_START') "
+    "{ Add-Content -Path $uiPath -Value (Get-Content -Raw -Path 'C:\\agent\\clipboard_bridge.js') -Encoding UTF8 }"
 )
 
 
@@ -310,7 +404,8 @@ def start_desktop() -> modal.Sandbox:
         sandbox,
         "powershell", "-NoProfile", "-Command",
         "New-ItemProperty -Path 'HKLM:\\SOFTWARE\\TightVNC\\Server' -Name 'AllowLoopback' "
-        "-Value 1 -PropertyType DWord -Force | Out-Null; Restart-Service tvnserver",
+        "-Value 1 -PropertyType DWord -Force | Out-Null; Restart-Service tvnserver; "
+        + CLIPBOARD_PATCH_PS,
     )
     return sandbox
 
