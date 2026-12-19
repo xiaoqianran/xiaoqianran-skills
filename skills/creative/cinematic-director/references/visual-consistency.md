@@ -1,0 +1,2 @@
+# Visual consistency
+Define stable identity anchors, costume, silhouette, palette, material language and scale. Use verified reference images when available; never claim planned references exist. Separate fixed identity from scene-dependent lighting and pose. Compare models with equivalent semantic prompts and record differing native parameters. Inspect actual images for identity drift, pixel coherence, composition and artifacts. Keep approved reference assets and their provenance.

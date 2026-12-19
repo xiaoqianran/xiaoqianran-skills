@@ -1,0 +1,2 @@
+# World building
+Keep a World Bible outside the reusable Skill: premise, geography, history, rules, characters, visual motifs and chapter progression. Distinguish established canon from proposals. Record changes explicitly and avoid silently rewriting continuity. Use world rules to derive scene details rather than repeating identical compositions. Store project prompts separately from actual generation records.

@@ -1,0 +1,2 @@
+# Visual storytelling
+For narrative briefs, define the subject's intention, obstacle, visible action and implied consequence. Use environmental traces to suggest the past without exposition. Establish a focal point, readable silhouette, depth layers and emotional contrast. Ask what question the frame leaves unanswered. Review actual outputs for readable action and avoid decorative clutter. For non-narrative briefs, prioritize the requested purpose instead.

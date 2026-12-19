@@ -1,0 +1,1142 @@
+{
+  "schema_version": 1,
+  "repository": "xiaoqianran-skills",
+  "owner": "xiaoqianran",
+  "visibility": "public",
+  "generated_from_audit": "2026-12-19",
+  "skill_count": 28,
+  "skills": [
+    {
+      "id": "cinematic-director",
+      "category": "creative",
+      "path": "skills/creative/cinematic-director",
+      "source_repository": "https://github.com/xiaoqianran/daily-assets",
+      "source_commit": "0e027381a9740190864977c32fcffdb40061f9a7",
+      "source_path": "skills/cinematic-director",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/creative/cinematic-director/references/cinematic-motion.md",
+          "size": 456,
+          "sha256": "467e16ea9a044465982f8eb36c46fb76638474f3dfb4f1210bc4d7c450818a27"
+        },
+        {
+          "path": "skills/creative/cinematic-director/references/portrait-photography.md",
+          "size": 1699,
+          "sha256": "d6a23813cb0ba9adfc3a5d2705a9672a531d4e380cbe7d1c3095bfa8f0262f4b"
+        },
+        {
+          "path": "skills/creative/cinematic-director/references/visual-consistency.md",
+          "size": 489,
+          "sha256": "665e9a09d2afea885f17cfcbf1ffb3ea00097714ca596b15d5c96755a060ba4e"
+        },
+        {
+          "path": "skills/creative/cinematic-director/references/visual-storytelling.md",
+          "size": 463,
+          "sha256": "f5e9639c41a014cd3c7807d554b9e9dff04c0020f60f8e8160b85b694619e7c6"
+        },
+        {
+          "path": "skills/creative/cinematic-director/references/world-building.md",
+          "size": 417,
+          "sha256": "f7b408c5448f7463d3eaebcbf82b11e6f390d943822dd9dc17e50e3e58148e4c"
+        },
+        {
+          "path": "skills/creative/cinematic-director/SKILL.md",
+          "size": 7950,
+          "sha256": "d3726b493e4e343e716a510e2be0eabc4434534e3d5ce0e0f0dac83d6dd61a95"
+        }
+      ]
+    },
+    {
+      "id": "cnb-codebuddy-runtime",
+      "category": "infrastructure",
+      "path": "skills/infrastructure/cnb-codebuddy-runtime",
+      "source_repository": "https://github.com/xiaoqianran/daily-assets",
+      "source_commit": "0e027381a9740190864977c32fcffdb40061f9a7",
+      "source_path": "skills/cnb-codebuddy-runtime",
+      "targets": [
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/references/batch-queue.md",
+          "size": 2950,
+          "sha256": "4e330512153739bee2871f38929dd6c29fea918dae654221f0a19b20979d71f2"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/references/connection.md",
+          "size": 2540,
+          "sha256": "be2842d8dfb0599d858bd0215a873e48051dbc37306f4aea5ce276948233b0d4"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/references/imagegen.md",
+          "size": 3966,
+          "sha256": "a94e5512d5f11f4636ad66e90295f3de1cb3c777991630d87330952051e3cd1c"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/references/verification.md",
+          "size": 1874,
+          "sha256": "0c6517f56e1120f8c64e5b9a92866474db4c117d9519e31f109004605cc944c2"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/references/videogen.md",
+          "size": 1941,
+          "sha256": "e0ee5ef597d40b3da5936db68b950da9a085630b4d4599d81f529be310044b16"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/scripts/image-queue.sh",
+          "size": 2064,
+          "sha256": "3e235978469fefce6b229375a740b03a6e87f17adf52ea3f65433060b0653d33"
+        },
+        {
+          "path": "skills/infrastructure/cnb-codebuddy-runtime/SKILL.md",
+          "size": 5211,
+          "sha256": "9415cf5ed87d11aaec13141bb32f0dc7251b05127ba8e747e2962076d95acd66"
+        }
+      ]
+    },
+    {
+      "id": "modal-runtime",
+      "category": "engineering",
+      "path": "skills/engineering/modal-runtime",
+      "source_repository": "https://github.com/xiaoqianran/t4-optimization",
+      "source_commit": "26ef89d4f678634246b82e1b4a75a575bf761a03",
+      "source_path": "skills/modal-runtime",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/engineering/modal-runtime/SKILL.md",
+          "size": 11331,
+          "sha256": "7a6125d19e90ca799313847be248a78b413a42025226c86c4fb1bc3831f58f58"
+        }
+      ]
+    },
+    {
+      "id": "t4-optimization",
+      "category": "engineering",
+      "path": "skills/engineering/t4-optimization",
+      "source_repository": "https://github.com/xiaoqianran/t4-optimization",
+      "source_commit": "26ef89d4f678634246b82e1b4a75a575bf761a03",
+      "source_path": "skills/t4-optimization",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/engineering/t4-optimization/agents/openai.yaml",
+          "size": 421,
+          "sha256": "26eb1409eace422f08b84a24462a7f0d9c8e8be27de2e3f5f238061a24c8ffe6"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/assets/icon.svg",
+          "size": 789,
+          "sha256": "0eb50b6b6c3a919d15fe3fd219fcf02f6c303eb903beebe53ce7020fbc7e5b79"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/compiler.md",
+          "size": 2455,
+          "sha256": "1280373112b02547559e17a04714c9f4699481d9c63db334a8b54597b15a5172"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/decisions.md",
+          "size": 11784,
+          "sha256": "1a7a628b336cddc99e222af12078c614b3b233c7d1210c2917dccae43d407487"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/engine-suite.md",
+          "size": 10435,
+          "sha256": "6c8a9365d9834c46061f865134e89f563b2472250e80a1b1618fd1383c771131"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/evidence.md",
+          "size": 38522,
+          "sha256": "c8cb740535f5ca343e1cd3bcdc3d4055f24b9cb16735354d51d70b726d13ca1b"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/hot-baseline.md",
+          "size": 10112,
+          "sha256": "a2726bc4febe037fcedec480460c2d6c84aaa30adee5bf644e34ed975e9eb69d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m07.md",
+          "size": 3188,
+          "sha256": "aec85a192d08529f4fa1f0ad0682b0adc0349ed56f234ca1840848ba6426601a"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m08.md",
+          "size": 3639,
+          "sha256": "cfe7561584ce4d1cb615a0a44219523727da255caafabeeb180711c4944c4c8d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m09.md",
+          "size": 2670,
+          "sha256": "2274ee9c5a97717304e6c41784356fdd88f6f2f3f365cc3dd6e8104f1f7d3469"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m10.md",
+          "size": 2604,
+          "sha256": "cf01ea6ce0b97561ddc5a6d39e0782159336fc9d12004c30fa3da209d99a6cdf"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m11.md",
+          "size": 6579,
+          "sha256": "4108b543662c5b60c62efd8e6c4d029efd74c70775a576352fa1cc1d38d3a04e"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m12.md",
+          "size": 12423,
+          "sha256": "fb0b7e1a84bceb7d1226db35bb8bcd1ba93a618a0cb8252f77687a11fbf15643"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/modal-m13-m14.md",
+          "size": 5301,
+          "sha256": "0d4c4a8b1208e859eb25168b7ce7e8489fd7ee22c897f0b62d67131e0231ceca"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/operator-registry.md",
+          "size": 6859,
+          "sha256": "0b202bea69c9f332e24533d4fb644e7f66509c0452dc46bd785458eeba85c8c6"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/phase-aware.md",
+          "size": 7330,
+          "sha256": "4c4d077c8a8c7c584921d4f0a63177bfc1e7423d2e519edd7eaf32be757840e0"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/platform-portability.md",
+          "size": 10112,
+          "sha256": "bb8ee51e9bbc51b97998c1fe8601385e707aa66f3fd9289355f192fc35ae2109"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/profile-guided.md",
+          "size": 9301,
+          "sha256": "e8f1e1b7d8f33aab14ac5e78f78400d595e1fb7be1952e12f24c257e77989437"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/research-roadmap.md",
+          "size": 8075,
+          "sha256": "96348fd772e0a384b02d8211b048b15b8daa19ab3141838c803e661fe38ef0ee"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/scheduling.md",
+          "size": 9086,
+          "sha256": "c30c93670092ba29fdf7183394f8a33723b9e5a34ebc9c109459d3d1495e0e3e"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/references/synchronized-load.md",
+          "size": 7319,
+          "sha256": "9718b92f76998da6978cf3979fd92a4e0d4742df6b81a03ad3b05beb5538455d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/balance.py",
+          "size": 3229,
+          "sha256": "2813951a547db235278f338da10ec03e87e1741b469c6a7639b0f36dd7f761eb"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/compile_probe.py",
+          "size": 1996,
+          "sha256": "22a0469961a834c97b32ecfc26fbe27a4768638ccee8437674346d6259d9e113"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/evaluate_runs.py",
+          "size": 3179,
+          "sha256": "c87446571644a1a617be233000be194e0f1e93179c030bd265b676fe3c982933"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/recover_bundle.py",
+          "size": 3044,
+          "sha256": "cc4a181069c1259d0e1ae7fe20f28f2babe34695052879ff7b931f6c2d4559ad"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/test_balance.py",
+          "size": 2961,
+          "sha256": "3e85823e4470d18c897c7325d2c85dcc76a28e599522573339e6d2b26e3df29d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/test_evaluate_runs.py",
+          "size": 2037,
+          "sha256": "652e1bd49984ed9d1e78414a091a15c3a57984d19881bf9c9fd00d5b1bafae4d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/test_recover_bundle.py",
+          "size": 1642,
+          "sha256": "25479ab477773655a36609aad6a30a216eb6a1d0331f06dd7b8ed5ba5c473f0d"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/test_thermal_gate.py",
+          "size": 1325,
+          "sha256": "6538e7d8fc801e3da7220deec7f63ba48a444f06df3ee1ce851c225f1b58bc9e"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/test_window_metrics.py",
+          "size": 1628,
+          "sha256": "0ae9a0fd616465c87ea31fbed6b0d97d3f79361fbe95d331b089def9aae8b506"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/thermal_gate.py",
+          "size": 3538,
+          "sha256": "c81b4695024e7422de03df0c3b46784e2357903a71eddda64edac5e2d9c4589e"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/scripts/window_metrics.py",
+          "size": 2909,
+          "sha256": "5db0b7e71cf30938870d53103be230378ae8edac3d289f80c967c4e021aeafb8"
+        },
+        {
+          "path": "skills/engineering/t4-optimization/SKILL.md",
+          "size": 4369,
+          "sha256": "e70c755c99551940ba422b703b9ae2efab5202aad2beb405572201141b87f14f"
+        }
+      ]
+    },
+    {
+      "id": "hackathon-judging",
+      "category": "kaggle",
+      "path": "skills/kaggle/hackathon-judging",
+      "source_repository": "https://github.com/xiaoqianran/kaggle-demo",
+      "source_commit": "db1af4648445de979843469c390dad1c330e7d37",
+      "source_path": "skills/hackathon-judging",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/kaggle/hackathon-judging/README.md",
+          "size": 1089,
+          "sha256": "04235e11db5e3941381929db6c4d54d31ce491c2dc19ebe9880d97c91593be2d"
+        },
+        {
+          "path": "skills/kaggle/hackathon-judging/SKILL.md",
+          "size": 9998,
+          "sha256": "5531f9fab4b80337c5b1166d0a0f22e5415af315db5a79ab4eef6fafb27c8162"
+        }
+      ]
+    },
+    {
+      "id": "kaggle-standardized-agent-exam",
+      "category": "kaggle",
+      "path": "skills/kaggle/kaggle-standardized-agent-exam",
+      "source_repository": "https://github.com/xiaoqianran/kaggle-demo",
+      "source_commit": "db1af4648445de979843469c390dad1c330e7d37",
+      "source_path": "skills/kaggle-standardized-agent-exam",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/kaggle/kaggle-standardized-agent-exam/README.md",
+          "size": 605,
+          "sha256": "ffcda44b069e8c1eb2a21b98adee606c1732713d18df41caa8a9da5367a5c7b6"
+        },
+        {
+          "path": "skills/kaggle/kaggle-standardized-agent-exam/SKILL.md",
+          "size": 9923,
+          "sha256": "426dc740aaa1ffc6f683d623a3ff564040b0f59090973ea71d45b04363ebf3bf"
+        }
+      ]
+    },
+    {
+      "id": "write-kaggle-benchmarks",
+      "category": "kaggle",
+      "path": "skills/kaggle/write-kaggle-benchmarks",
+      "source_repository": "https://github.com/xiaoqianran/kaggle-demo",
+      "source_commit": "db1af4648445de979843469c390dad1c330e7d37",
+      "source_path": "skills/write-kaggle-benchmarks",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/kaggle/write-kaggle-benchmarks/README.md",
+          "size": 2370,
+          "sha256": "41d3bfec44b39e4619dc4961b0d987c5db472df8e0a24ccb6b58c7f2ad4c7f34"
+        },
+        {
+          "path": "skills/kaggle/write-kaggle-benchmarks/SKILL.md",
+          "size": 15635,
+          "sha256": "8120d2eb24a6a0c02d43a0d2c4204ecc0467f0f90311c318448535e257f13ac4"
+        }
+      ]
+    },
+    {
+      "id": "kaggle-cli",
+      "category": "kaggle",
+      "path": "skills/kaggle/kaggle-cli",
+      "source_repository": "https://github.com/xiaoqianran/kaggle-demo",
+      "source_commit": "db1af4648445de979843469c390dad1c330e7d37",
+      "source_path": "skills/kaggle-cli",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "adapted",
+      "upstream": "https://github.com/Kaggle/kaggle-cli",
+      "files": [
+        {
+          "path": "skills/kaggle/kaggle-cli/references/auth.md",
+          "size": 3718,
+          "sha256": "85b5380293d90fa265824b36b86717b8575efa890a5dc113d49e3f9e12fbe0bb"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/benchmarks.md",
+          "size": 26419,
+          "sha256": "5effd32de1eaa5422bf48f12eba622c4eea1fa1609c6d38abce5fc4ba5f8520c"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/competitions.md",
+          "size": 12019,
+          "sha256": "0ff0ec1fe42a46206f84fc6fd35401b98217c4b2ccf31ea71d3434784803ae27"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/configuration.md",
+          "size": 2862,
+          "sha256": "d1161ab241c2adf263cd9f0bbca06ecc5303fb2a320e9b30f779bcb64e4381ed"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/datasets.md",
+          "size": 8066,
+          "sha256": "8fd3d6d8c3c8130092ee55857f32de04b2d8298b76bc6152480f7075ed52da05"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/files.md",
+          "size": 2111,
+          "sha256": "4011bd85a6d0885d245450cf74aee35821feed1efa82eb2dbe89b352f34aecdb"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/forums.md",
+          "size": 3100,
+          "sha256": "117a22b1c7a4d46c57b07c477762b08b8b589d214aac6eddd5e19e39c89070d7"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/kernels.md",
+          "size": 6459,
+          "sha256": "0dcb5e41c137353fbad65311264fd19f9cc063982dd600e84991f1a4711523fb"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/model_variations.md",
+          "size": 4489,
+          "sha256": "c6bb8d148e7e011364a36df38e5a8131bbd30bde4ca19a41e2e28029c163fe44"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/model_variations_versions.md",
+          "size": 3775,
+          "sha256": "1757e8fbab5aa3d032b4c325cdf97f9a3560409932951871bf558335bbd14fd1"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/models.md",
+          "size": 5168,
+          "sha256": "e54170d8b915f8ac13f33b311aac5071566122fe853e2a980c108e2fcfca0d36"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/quota.md",
+          "size": 1290,
+          "sha256": "4ab2e548edb79f4d1d8f6d903ce0f6d0e07ee52572ea4c819cafbaf3933380cb"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/references/search.md",
+          "size": 2540,
+          "sha256": "6f29bd61581d292a98aa3d5cb56fb7f9e4b15e9581ec0bffd37959afc755e84e"
+        },
+        {
+          "path": "skills/kaggle/kaggle-cli/SKILL.md",
+          "size": 4415,
+          "sha256": "1c25b7a5570e99b97eaa431e4273d602f82c3510f3030684c592ed06afbf51e9"
+        }
+      ]
+    },
+    {
+      "id": "bh-chrome-clone",
+      "category": "browser",
+      "path": "skills/browser/bh-chrome-clone",
+      "source_repository": "https://github.com/xiaoqianran/skills-bh-chrome-clone",
+      "source_commit": "de456612d8f0ad06ec4a2119cb3b62def1bb6d24",
+      "source_path": "skills/bh-chrome-clone + docs/{HARD_RULES,COOKIE_ONLY,BROWSER_HARNESS}.md + references + scripts/setup-browser-harness.sh",
+      "targets": [
+        "chatgpt",
+        "agentdock",
+        "cnb"
+      ],
+      "classification": "original-with-MIT-license",
+      "upstream": "https://github.com/browser-use/browser-harness",
+      "files": [
+        {
+          "path": "skills/browser/bh-chrome-clone/docs/BROWSER_HARNESS.md",
+          "size": 4157,
+          "sha256": "f4336609a2c3b3be75ba4d7cdd358d9bc660b36c5b717c860eaba582058352ec"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/docs/COOKIE_ONLY.md",
+          "size": 2132,
+          "sha256": "7045e706cf3698d50610985b6b73b00676330813e4c222714c5d164461a25c8e"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/docs/HARD_RULES.md",
+          "size": 7459,
+          "sha256": "76cb3d3a6423d86c9daf565c3cbaea58da776b2d3ad50fe965c354e755746334"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/LICENSE",
+          "size": 1106,
+          "sha256": "bc62db1479e6ecce9a476a022d91ccf79f2426ec4eca57831b5d7ce19ee0f030"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/references/architecture.md",
+          "size": 1545,
+          "sha256": "c42df2456ab8f95f9618e0f9412f078a5914ce8b47bb6876a54da2fe9ffe75bc"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/references/chrome-devtools-mcp.md",
+          "size": 623,
+          "sha256": "79082333a2f17dd3e7d50934d872bf7788fde56b590e5aeb36251df0b75e1775"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/scripts/setup-browser-harness.sh",
+          "size": 3281,
+          "sha256": "51a114302f90e672130639d82b2303380c0391aafa0d49c24d6f3fd7ad324bf7"
+        },
+        {
+          "path": "skills/browser/bh-chrome-clone/SKILL.md",
+          "size": 5859,
+          "sha256": "f288cd3f007289e2b312b20c59999545c8fe218c89e405cd3ccbd437739c1af8"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "category": "grok-build",
+      "path": "skills/grok-build/auth",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/auth",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/auth/SKILL.md",
+          "size": 18048,
+          "sha256": "0ee02b6ce2d5a7e49c115e08a1c024991796374fbe4cba2b8f75f3fb0292e8b9"
+        }
+      ]
+    },
+    {
+      "id": "building-games",
+      "category": "grok-build",
+      "path": "skills/grok-build/building-games",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/building-games",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/building-games/references/3d-libs.md",
+          "size": 3156,
+          "sha256": "4e0d4121bc8b0c1b3ec6a6c7a880e2ecde1a2abab132ca67b3ffeb1c995d7874"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/ai-pathfinding.md",
+          "size": 10096,
+          "sha256": "fe9ba29271d91d3f12af2449c436372b90e4d7d1934ba41107a98ef1df96e6e8"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/audio.md",
+          "size": 9552,
+          "sha256": "a422374072176099fe6fc9207ddbd6e92a1966b78c3b2f0d5967cb090365c4b1"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/babylon.md",
+          "size": 16706,
+          "sha256": "869f9264ec1e37dc65e65cfb343ca5e775b7f02c26601ace7b5114c673d00497"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/collision-physics.md",
+          "size": 11112,
+          "sha256": "bd7709ef45066347aeca0b54670d3ae00e129ac1d22a26702c8995ece8d5a4cb"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/ecs-architecture.md",
+          "size": 9296,
+          "sha256": "dfc226b7128fe7cbb84e46e58acc6bed212acd0aa28c53885d9a51c652c78354"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/game-feel-juice.md",
+          "size": 10803,
+          "sha256": "7519c8e62852694f90f30ff0fa4994d022e743f4f4d28b8d56cdc0b07f2b42a3"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/board-card-chess.md",
+          "size": 8948,
+          "sha256": "f6f284274732bba24fa335d01942ea7ae930fd13389e50dae6e7f9ebec719903"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/endless-runner.md",
+          "size": 6995,
+          "sha256": "cf608ac70731507f7a8f3769fe60cdfa6aa84e5edbd66221f69e4e31346e4afa"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/fps.md",
+          "size": 10144,
+          "sha256": "f0b196fdb8a09e55a1c3aee8b2a010e081b2fc4101ae414750e0ae38f36bfa19"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/platformer-2d.md",
+          "size": 8882,
+          "sha256": "2a54cc84079573b03e2fced20fe22c3d86428c464c633463ad2bb9c54ed78e7e"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/puzzle-match3-tetris.md",
+          "size": 10455,
+          "sha256": "f2538832b052b8ea262fc06805800daf8c5bea2cdbc038443dde0c46ed466e52"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/racing-kart.md",
+          "size": 9275,
+          "sha256": "2030f60327090c6996f5cef13eccf29c6ab6267f32fd4df865d3c8c051029532"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/topdown-twin-stick.md",
+          "size": 7614,
+          "sha256": "38ba2542b024c1b78029967f7c1421c6ce1bde3e5acf1a9505299b1ec49d9e35"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/tower-defense.md",
+          "size": 7495,
+          "sha256": "d98ccd79b7cf70d5a1ad40cbc5cc04d293955fe06d99a6cc9b44b821dd5416c0"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/genres/voxel-minecraft.md",
+          "size": 8747,
+          "sha256": "390fa2973d326eae703401e74573b40423f84cd1c8281c7bf2c16ea091adb2e6"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/input.md",
+          "size": 10450,
+          "sha256": "26b393e0443468f6b0a3e65e20cfe4d31ea45bd69411a26b8eda614d4b7f5c21"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/phaser.md",
+          "size": 20016,
+          "sha256": "a6dc54c2d80fa75a3971dc55335e747d2b1788c9e236299f00223a37f1c4590b"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/procedural-generation.md",
+          "size": 10582,
+          "sha256": "a5ca59f525ddd68badd2f034e6f8f7d5a481b31d191b10cacfd1c51fe4e0e3fb"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/save-persistence.md",
+          "size": 9149,
+          "sha256": "60c15a103fa1c1fdc28646d9f89aa19b00b64ec1e8a15b2cb3134ba37461c587"
+        },
+        {
+          "path": "skills/grok-build/building-games/references/threejs-foundational.md",
+          "size": 14528,
+          "sha256": "fc801d021ae7543db125fc361ca04e34e4a73dc2df3b233ebe9280f4cec709d7"
+        },
+        {
+          "path": "skills/grok-build/building-games/SKILL.md",
+          "size": 12053,
+          "sha256": "f162455a23f5e6e2edcc1879fb5bfded3641aa10237bf5283cde17c6774fc507"
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "category": "grok-build",
+      "path": "skills/grok-build/controls",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/controls",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/controls/SKILL.md",
+          "size": 9751,
+          "sha256": "bb40049ac1157a9677a10fda864623b5609f7db79361cdb1d6cf226ffdb77512"
+        }
+      ]
+    },
+    {
+      "id": "design-ui",
+      "category": "grok-build",
+      "path": "skills/grok-build/design-ui",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/design-ui",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/design-ui/references/animations.md",
+          "size": 11485,
+          "sha256": "fdaa0b035175b5998d0d3ee523c4eb63db709225966e22989f628927e872d8ff"
+        },
+        {
+          "path": "skills/grok-build/design-ui/references/performance.md",
+          "size": 2972,
+          "sha256": "4561f076bba0f66d30b04692de86a991c2b9699ee2f06594396c64ff18953a06"
+        },
+        {
+          "path": "skills/grok-build/design-ui/references/refined-ui.md",
+          "size": 20853,
+          "sha256": "52cc5cad0c5e28e49630bba8cb7b73f647ee3f2e78d0d8326e3cc1d011f4fe72"
+        },
+        {
+          "path": "skills/grok-build/design-ui/references/surfaces.md",
+          "size": 6833,
+          "sha256": "0f21a54df616b0a9953a4ff0c62eaa41db5f683f8e6491228e8f0ba3ef6b6e48"
+        },
+        {
+          "path": "skills/grok-build/design-ui/references/typography.md",
+          "size": 3303,
+          "sha256": "f394321a104da30854f3c8fe3d3456162a33b7280b29736c28a9f358b0513f84"
+        },
+        {
+          "path": "skills/grok-build/design-ui/SKILL.md",
+          "size": 6094,
+          "sha256": "984817f089c1ca4e33f1cc542d5cb433d86f4556bffd41ed3bfe77f3bb860a3f"
+        }
+      ]
+    },
+    {
+      "id": "game-animation-frames",
+      "category": "grok-build",
+      "path": "skills/grok-build/game-animation-frames",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/game-animation-frames",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/game-animation-frames/SKILL.md",
+          "size": 4420,
+          "sha256": "b9fe36406d5a16924a94caebc56b33c36b7edc44e4735e3f5a143c1b26f757dc"
+        }
+      ]
+    },
+    {
+      "id": "game-asset-core",
+      "category": "grok-build",
+      "path": "skills/grok-build/game-asset-core",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/game-asset-core",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/game-asset-core/SKILL.md",
+          "size": 3904,
+          "sha256": "1a0f7b7bac18781162ddfa6c38951d968bba6ce31c1afa4a284ad6b9ffca85db"
+        }
+      ]
+    },
+    {
+      "id": "game-character-consistency",
+      "category": "grok-build",
+      "path": "skills/grok-build/game-character-consistency",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/game-character-consistency",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/game-character-consistency/SKILL.md",
+          "size": 2813,
+          "sha256": "0acbd260e60e06ecf270085f9ba7ee33f42d191f42e55610ae21ded075955655"
+        }
+      ]
+    },
+    {
+      "id": "game-tilesets",
+      "category": "grok-build",
+      "path": "skills/grok-build/game-tilesets",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/game-tilesets",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/game-tilesets/SKILL.md",
+          "size": 3070,
+          "sha256": "e01b9681914b13afea1039f08c776c7669497d414d3971de4420bfd21ac954f4"
+        }
+      ]
+    },
+    {
+      "id": "game-ui-icons",
+      "category": "grok-build",
+      "path": "skills/grok-build/game-ui-icons",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/game-ui-icons",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/game-ui-icons/SKILL.md",
+          "size": 2290,
+          "sha256": "92cab418a48f30e1be6c096999a726085dd3c1b72639c388c330b79383b4b852"
+        }
+      ]
+    },
+    {
+      "id": "generate2dmap",
+      "category": "grok-build",
+      "path": "skills/grok-build/generate2dmap",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/generate2dmap",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/generate2dmap/LICENSE",
+          "size": 1086,
+          "sha256": "54c15f9d745197c6d3d8548ddcaf2f2c8863eda64429c85ecfc4c0571ac74f3e"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/references/layered-map-contract.md",
+          "size": 8187,
+          "sha256": "51c7076273c3ee1cbb4a8fc52e81aada7e4df7ea0469f95df2ab79da0dcc29d3"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/references/map-strategies.md",
+          "size": 26917,
+          "sha256": "470829dffbef7e90e7d9c4bc9047c3c861b7cf05bd78ecdd2696455fdf7830f8"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/references/prop-pack-contract.md",
+          "size": 9617,
+          "sha256": "ece42175f120b5740f2368c6bf09dbda9a58d1e7090419575766c374a5fb5b41"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/scripts/compose_layered_preview.py",
+          "size": 5413,
+          "sha256": "be79b6e5b22680d95f4223fd362c6a3ffb48cb3705707472ff5ad461a8614128"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/scripts/extract_prop_pack.py",
+          "size": 13419,
+          "sha256": "fc53c4bf06ac1ce3920dd4db46da93cb51e09a899d210e719501b90a89797fe7"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/SKILL.md",
+          "size": 44715,
+          "sha256": "6467f99db196b50f8931baa966cf91e6c922f038d43ee53cb182f061aba8c1f6"
+        },
+        {
+          "path": "skills/grok-build/generate2dmap/SOURCE.md",
+          "size": 309,
+          "sha256": "f0f0cf5838531580da7a997226f94700cc95f8b5c9d8ff0ad2ac0603dce56034"
+        }
+      ]
+    },
+    {
+      "id": "generate2dsprite",
+      "category": "grok-build",
+      "path": "skills/grok-build/generate2dsprite",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/generate2dsprite",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/generate2dsprite/LICENSE",
+          "size": 1086,
+          "sha256": "54c15f9d745197c6d3d8548ddcaf2f2c8863eda64429c85ecfc4c0571ac74f3e"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/references/modes.md",
+          "size": 5923,
+          "sha256": "f8d4eb6d88e096d43ff87d8d7e9f9bb29109cefbe10644892775d6d745b87cc3"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/references/prompt-rules.md",
+          "size": 11960,
+          "sha256": "224f9a2265c479fa6983ec21378bef69e6fc94a54cf88f3eda8c701a7d80491a"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/scripts/generate2dsprite.py",
+          "size": 43718,
+          "sha256": "0dd6d92520dc7db2715a71807298d826a75a419da26f2caa23a99150d3a9e9b0"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/scripts/make_layout_guide.py",
+          "size": 3699,
+          "sha256": "967c9b531843aa1ca1ba29a20c06a7a3854513ade0e3bc1ea48428569d590b13"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/SKILL.md",
+          "size": 21146,
+          "sha256": "5885a9a03fd6b6595ec8791e96c27a1436f3efc8e13e8597237e5d9599a26ad8"
+        },
+        {
+          "path": "skills/grok-build/generate2dsprite/SOURCE.md",
+          "size": 309,
+          "sha256": "f0f0cf5838531580da7a997226f94700cc95f8b5c9d8ff0ad2ac0603dce56034"
+        }
+      ]
+    },
+    {
+      "id": "imagine",
+      "category": "grok-build",
+      "path": "skills/grok-build/imagine",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/imagine",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/imagine/SKILL.md",
+          "size": 10336,
+          "sha256": "0c91a75bdc9e95ee72110db19e1197c9dfd4751636b8ffb27253da037562f0e7"
+        }
+      ]
+    },
+    {
+      "id": "multiplayer-p2p",
+      "category": "grok-build",
+      "path": "skills/grok-build/multiplayer-p2p",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/multiplayer-p2p",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/multiplayer-p2p/SKILL.md",
+          "size": 18270,
+          "sha256": "0be502341c204202073625bc43c11260b3e7f2c36c187355975bb892df7b1b27"
+        }
+      ]
+    },
+    {
+      "id": "neon",
+      "category": "grok-build",
+      "path": "skills/grok-build/neon",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/neon",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/neon/SKILL.md",
+          "size": 5712,
+          "sha256": "7cdfdd76b0177eeb0c2794178b89741302ca049be6c4208a20485d8ab4249913"
+        }
+      ]
+    },
+    {
+      "id": "og",
+      "category": "grok-build",
+      "path": "skills/grok-build/og",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/og",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/og/SKILL.md",
+          "size": 1837,
+          "sha256": "553e8760c1fddae1a7546502295961143682adfc75cbd5552d9c1a4c6bcaba13"
+        }
+      ]
+    },
+    {
+      "id": "threejs",
+      "category": "grok-build",
+      "path": "skills/grok-build/threejs",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/threejs",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/threejs/references/llms-full.txt",
+          "size": 135030,
+          "sha256": "b0b54f7e6088e077ae221b76e8a9a08c7cc7d24ca41c9713b82648d553752500"
+        },
+        {
+          "path": "skills/grok-build/threejs/SKILL.md",
+          "size": 3065,
+          "sha256": "b6b60d6463978dba40e788709b659669614708148c1166cf8d644f3c72b5f770"
+        }
+      ]
+    },
+    {
+      "id": "video2dsprite",
+      "category": "grok-build",
+      "path": "skills/grok-build/video2dsprite",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/video2dsprite",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/video2dsprite/LICENSE",
+          "size": 1086,
+          "sha256": "54c15f9d745197c6d3d8548ddcaf2f2c8863eda64429c85ecfc4c0571ac74f3e"
+        },
+        {
+          "path": "skills/grok-build/video2dsprite/references/pipeline.md",
+          "size": 2619,
+          "sha256": "5697f27cd8a3e12c4ee6a88861867addb9215447ac5bd7cd84de9b40fc9108c5"
+        },
+        {
+          "path": "skills/grok-build/video2dsprite/references/prompt-rules.md",
+          "size": 2527,
+          "sha256": "afe4eecebb6beb7c7d325127f5dc1fa5d2244831a8f9d4006249d52cb277614d"
+        },
+        {
+          "path": "skills/grok-build/video2dsprite/scripts/video2dsprite.py",
+          "size": 16590,
+          "sha256": "5c72445878de77f6c1b06ee396bcccb39542045c25e805143723243e877dc141"
+        },
+        {
+          "path": "skills/grok-build/video2dsprite/SKILL.md",
+          "size": 9670,
+          "sha256": "a3a0bb6b47ce8632a251da03fd0e045a3d634a0c58db00918881a54938eb598c"
+        },
+        {
+          "path": "skills/grok-build/video2dsprite/SOURCE.md",
+          "size": 309,
+          "sha256": "f0f0cf5838531580da7a997226f94700cc95f8b5c9d8ff0ad2ac0603dce56034"
+        }
+      ]
+    },
+    {
+      "id": "xai-api",
+      "category": "grok-build",
+      "path": "skills/grok-build/xai-api",
+      "source_repository": "https://github.com/xiaoqianran/cpp-005",
+      "source_commit": "5f33563a95e01d763908c1311bfcf691b0391783",
+      "source_path": ".grok/skills/xai-api",
+      "targets": [
+        "grok-build"
+      ],
+      "classification": "original",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/grok-build/xai-api/SKILL.md",
+          "size": 6461,
+          "sha256": "3154683a0b2ed26b17a1bb640151f5f9bdb328cb1930e0fe3fec189fd8e901cc"
+        }
+      ]
+    },
+    {
+      "id": "greet",
+      "category": "examples",
+      "path": "skills/examples/qianagent-greet",
+      "source_repository": "https://github.com/xiaoqianran/QianAgent",
+      "source_commit": "c24d4143b4660176160f3e6d0c5aa3661d48bcd5",
+      "source_path": ".qian/skills/greet",
+      "targets": [
+        "qianagent"
+      ],
+      "classification": "example",
+      "upstream": null,
+      "files": [
+        {
+          "path": "skills/examples/qianagent-greet/SKILL.md",
+          "size": 90,
+          "sha256": "32ae0da23bea79400fca44bfd55173b8b8be5d2ff708bdb9482567efd8477592"
+        }
+      ]
+    }
+  ]
+}

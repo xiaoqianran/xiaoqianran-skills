@@ -1,0 +1,2 @@
+# Cinematic motion
+For video-ready frames, plan foreground, subject and background motion where appropriate. Choose a motivated camera path, one primary action and physically plausible secondary motion. Preserve spatial continuity and readable silhouettes. Derive duration from action rather than a fixed template. Review actual motion, deformation and temporal stability before accepting a shot. Record failures and test one diagnosed change at a time.
