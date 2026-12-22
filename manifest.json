@@ -61,6 +61,15 @@
       "path": "skills/gitcode-model-download",
       "gpt_export": "skill(20261212-203925).zip",
       "gpt_export_sha256": "3f9a3de259d6847b4fdb7914f9d1bc0ea04dbb288665f6a5eda6f31a4b39b33d"
+    },
+    {
+      "id": "3d-asset-pipeline",
+      "display_name": "3D Asset Pipeline",
+      "description": "Image-to-3D generation, mesh and PBR validation, GPU optimization, CPU delivery and remote 3D rendering.",
+      "path": "skills/3d-asset-pipeline",
+      "source": "repo-native",
+      "gpt_export": null,
+      "gpt_export_sha256": null
     }
   ]
 }
