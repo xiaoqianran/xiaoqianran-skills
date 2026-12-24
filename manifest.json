@@ -70,6 +70,15 @@
       "source": "repo-native",
       "gpt_export": null,
       "gpt_export_sha256": null
+    },
+    {
+      "id": "modal-inference-optimization",
+      "display_name": "Modal Inference Optimization",
+      "description": "Measure and optimize model inference cold starts, JIT/torch.compile, immutable cross-container compiler caches and actual warmup, latency and quality tradeoffs.",
+      "path": "skills/modal-inference-optimization",
+      "source": "repo-native",
+      "gpt_export": null,
+      "gpt_export_sha256": null
     }
   ]
 }
