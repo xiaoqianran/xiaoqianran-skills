@@ -31,12 +31,15 @@ description: 统一图生 3D、网格与纹理优化、GLB 验收、资产交付
 | 降低生成耗时或 OOM | 检查各阶段、实际 CUDA free、缓存与原生算子，做同卡 A/B |
 | 手机或弱设备预览 | CNB 远程渲染，浏览器只收帧 |
 | 低延迟拖动 | 独立的轻量 LOD、CPU 光栅器；停手恢复原始 PBR |
+| 3DGS（高斯 `.ply`）预览/渲染 | 3dgs-warp-scratch（CPU 可跑、GPU 更快）；不要套三角网格光栅 |
+| 3DGS → GLB | 看 KHR_gaussian_splatting 用 gsbox；要网格用 FLiTo 自带 SDF/PBR mesh 或 ply2glb |
 | 网络限制 | WebSocket 或视频流；保留 HTTP 退路，按实际测试选择 |
 
 ## 4. 按需阅读
 
 - [generation.md](references/generation.md)：生成、GPU 优化、质量与长期稳定性。
 - [remote-preview.md](references/remote-preview.md)：光栅化、双质量、帧流和浏览器验证。
+- [3dgs.md](references/3dgs.md)：3D 高斯格式、CPU/GPU 渲染器选型、3DGS→GLB 两条路线（含 star 与许可）。
 - [evidence.md](references/evidence.md)：已验证的实验数据与待解决问题，不能作为其他硬件或版本的性能保证。
 
 不因阅读本 Skill 就自动启动 GPU、修改生产、公开上传或推送 Git。只有用户授权对应操作后执行。

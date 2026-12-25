@@ -37,3 +37,9 @@
 - [LLVMpipe](https://docs.mesa3d.org/drivers/llvmpipe.html) / [SwiftShader](https://github.com/google/swiftshader)：通用 CPU 图形后端。
 - [artdien/rasterizer](https://github.com/artdien/rasterizer)：多线程分块软件光栅、glTF/PBR 参考；采用前核对许可证和 headless 支持。
 - [trame-rca](https://github.com/Kitware/trame-rca) / [Open3D Web Visualizer](https://www.open3d.org/docs/latest/tutorial/visualization/web_visualizer.html)：远程交互与传输。未在同一 CNB 条件对比，不断言其更快。
+
+## 6. 3DGS 资产的远程预览补充
+
+- 3DGS `.ply` 不能走第 2–3 节的三角网格光栅。每像素要按深度混合上千个半透明高斯（见 `3dgs.md`），CPU 单帧秒级；实时预览需 GPU（3dgs-warp-scratch `DEVICE="cuda"` 或 cortiq CUDA）或先降到 1–5 万高斯。
+- 若只想「像 GLB 一样能在网页拖」：要么交付网格 GLB（按 `3dgs.md` 重建），要么用支持 `KHR_gaussian_splatting` 的 3DGS 网页查看器，不要假装高斯是三角形。
+- 远程服务端渲染 3DGS 时保持「静止零帧、只处理最新相机」同第 3 节；帧源换成 3dgs-warp-scratch 的单帧函数即可，验收口径相同。

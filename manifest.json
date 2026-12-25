@@ -65,7 +65,7 @@
     {
       "id": "3d-asset-pipeline",
       "display_name": "3D Asset Pipeline",
-      "description": "Image-to-3D generation, mesh and PBR validation, GPU optimization, CPU delivery and remote 3D rendering.",
+      "description": "Image-to-3D generation, mesh and PBR validation, GPU optimization, CPU delivery, 3DGS rendering and remote 3D preview.",
       "path": "skills/3d-asset-pipeline",
       "source": "repo-native",
       "gpt_export": null,

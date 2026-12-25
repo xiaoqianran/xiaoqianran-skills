@@ -54,3 +54,18 @@
 若继续优化生成：固定同容器 A/A 与 UV-off/on/off，先定位跨容器早期HR差异，再做40–48次混合真实请求，记录显存基线和未知外部分配。不能将本轮短测当生产长期验收。
 
 若继续优化预览：相同光照质量、LOD、分辨率对比多线程分块CPU光栅与通用后端。先验收画质再追帧率，不用插帧或降质掩盖真实性。
+
+## 5. 3DGS 渲染器与 3DGS→GLB（2026-12-25，本地 16 核 CPU / 32 GB，无 GPU）
+
+样本：FLiTo 1-step（`cortiq` CUDA，Modal L40S，`FLiTo-1step-f16.cmf`）对 20 张公开图生成的 20 个 3DGS `.ply`（441k–885k 高斯，共 3.0 GB；`cortiq` 生成器单步 0.37–0.41 s/图，整条 chain 约 1.3–1.4 s）。渲染条件：256×256，fov 40°，相机 (0,0,3)，`antialiasing=True, clamped=False`。
+
+| 渲染器 | 20 个模型单帧中位 | 单帧范围 | 备注 |
+|---|---:|---:|---|
+| **3dgs-warp-scratch**（Warp 1.20.1，CPU，device=cpu） | **2.42 s** | 1.34–3.47 s | 图像与参考实现 mean 一致（如 0.212 vs 0.212）；512² 约 3.2–3.6 s；GPU 未测 |
+| 自写 NumPy EWA（对照） | 15.4 s | 10.1–64.8 s | 只作公式核对 |
+| thomasantony/splat（Rust，patched headless） | 0.74 s（800×600） | 0.51–1.01 s | 输出近黑（mean 0.002–0.013），相机/混合需重构，不采用 |
+| frtkng/mini-3dgs（NumPy，各向同性） | 12.9 s（仅 1 例） | — | 简化投影，不采用 |
+
+- 3DGS 为何远慢于同机 GLB 轻量档（5 万面约 9–11 ms）：像素级 α 混合，平均每像素 1474 个高斯贡献（max 30812），65 万高斯模型排序前 134 万 (高斯, tile) 对；CPU 交互不现实，需要 GPU 或降到 1–5 万高斯。
+- 关键坑：warp 的 `viewmatrix` 是 COLMAP 行向量约定（转置后 `[3,:3] = -eye`）；`projection_matrix(...).T` 后 `full_proj = w2c @ proj`；SH 要 `[N,16,3]` 且 `clamped=False`。
+- 3DGS→GLB 未做实测，仅调研：FLiTo 自带 SDF/PBR mesh（LiTo 体素解码）、`eugene-kamenev/ply2glb`（MIT）、`gotoeasy/gsbox`（GPL-3.0，198★，KHR_gaussian_splatting）、`Anttwo/SuGaR`（3613★，需重训）、`yanivw12/gs2mesh`（378★）、`Anttwo/MILo`（557★）。详见 `3dgs.md`。
