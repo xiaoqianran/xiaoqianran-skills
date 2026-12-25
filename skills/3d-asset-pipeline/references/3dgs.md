@@ -68,6 +68,18 @@ FLiTo / TRELLIS.2 / ply2glb 的 CUDA 分支需要 `nvdiffrast`、`cumesh`、`fle
 | `V-Sekai-archive/pixal3d-cuda-wheels` | 同 5 个 | sm_86 / sm_89 / sm_120，GitHub Actions 构建，用 `cuobjdump --list-elf` 验证 SASS |
 | `microsoft/TRELLIS.2` `o-voxel/`、`JeffreyXiang/CuMesh`、`FlexGEMM`、`NVlabs/nvdiffrast` | 源码 | 兜底：自编译（nvcc，多架构时每包数分钟；实测 nvdiffrast 7.6 分钟，cumesh >12 分钟） |
 
-- 用法：`pip install <raw-wheels-url>` 或下载 `.whl` 放进 Modal Image；装前核对 `cp3xx`、torch 版本与 GPU 架构（sm_80/86/89/90 的 L40S/A10G/H100 用 Torch291 或 V-Sekai 的 8x 包）。
-- 可以为了预编译 wheel 而调整 Python/torch/CUDA 版本（例如把 torch 固定到 2.9.1），这比从源码编译划算得多。
+- 用法：`pip install <raw-wheels-url>` 或下载 `.whl` 放进 Modal Image。
+- **选 wheel 前必须核对三元组：Python ABI（cp312 等）+ 对应 torch 版本 + GPU 计算能力（SASS 架构）。** 用 `cuobjdump --list-elf <so>` 看实际 SASS；`strings | grep sm_` 不可靠（nvdiffrast 会打印很多架构名，但只有发行版的那一个）。
+- **实测矩阵（2026-12-25，ply2glb CUDA 贴图导出，69 万高斯，512³ + 2K 贴图 + 降面到 10 万面）**：
+
+| GPU | 计算能力 | wheel 组 | torch | 结果 |
+|---|---|---|---|---|
+| L40S | 8.9 | Torch270 | 2.7.0+cu126 | cumesh/nvdiffrast/flex_gemm OK，o_voxel 缺 `c10::SymBool::guard_or_false`（torch≥2.9 才有）→ 未跑通 |
+| L40S | 8.9 | Torch270 | 2.9.1+cu126 | o_voxel OK 但 nvdiffrast 缺 `c10::cuda::SetDevice` → 未跑通（Torch270 nvdiffrast 按 torch 2.7 编的） |
+| B200 | 10.0 | Torch291 | 2.9.1+cu126 | 4 个包 import OK，但运行时 `no kernel image`（Torch291 轮子是 sm_120，B200 是 sm_100；且 cu126 的 torch 自身也不支持 sm_120） |
+| RTX-PRO-6000 | 12.0 | Torch291 | 2.9.1+**cu128** | **4 个包 OK，整条 CUDA 转换成功，41.8 s，产出 9.9 万面 / 2K UV 贴图 / 10.9 MB GLB** |
+
+- 要点：**sm_120 的 wheel（Torch291）只能跑在 sm_120 显卡（RTX-PRO-6000）；B200 是 sm_100，sm_120 轮子不能覆盖**。同一大版本架构内（cumesh 的 sm_86 在 sm_120 上）靠 PTX forward-compatible 能跑。torch 必须选支持目标卡计算能力的发行版（sm_120 要 cu128，cu126 不行）。
+- 可以为了预编译 wheel 而调整 Python/torch/CUDA 版本与 GPU 型号，这比从源码编译（本次自编译 nvdiffrast 7.6 分钟、cumesh >12 分钟仍无结果）划算得多。
+- **速度对比**：CUDA 路径 41.8 s 并不比 CPU 容器（31–44 s）快——splatting 那 12 s 仍是单线程 numba 跑在 CPU 上，CUDA 只加速 `to_glb` 后半段；价值在于带 UV 贴图、可降面、文件小 5 倍（10.9 MB vs 54.9 MB 顶点色）。按 Modal 价，RTX-PRO-6000 $3.39/h ≈ $0.040/模型，CPU 4 核容器 ≈ $0.004/模型，**纯成本还是 CPU 容器便宜 10 倍**；要省钱优化 splatting 多线程而不是换 GPU。
 - 许可：CuMesh、FlexGEMM、TRELLIS 为 MIT；nvdiffrast 为 NVIDIA 源码许可（非商用）；Apple 的权重仍是研究许可。
