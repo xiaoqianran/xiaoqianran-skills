@@ -15,7 +15,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 
 ## 2. 平台优化工作流
 1. **基线**：固定业务 workload/model revision/engine/image/quality，测控制面、排队、Image build/pull、容器 entry、应用初始化、首业务、热态、commit、交付、缩容尾部及累计资源秒数。独立阶段不可与嵌套 span 重复相加。
-2. **Image**：固定依赖，复用长期依赖层，隔离架构相关 Wheel 与常变代码。能在 CPU 构建则不占 GPU；GPU 构建/验证限必要步骤。精确传输源文件，不上传整个仓库或秘密。验证实际解释器、二进制 ABI 和真实最小功能。
+2. **Image**：固定依赖，复用长期依赖层，隔离架构相关 Wheel 与常变代码。能在 CPU 构建则不占 GPU；GPU 构建/验证限必要步骤。**预编译优先**：安装 CUDA 扩展或自定义算子（nvdiffrast、cumesh、flex_gemm、o_voxel、flash-attn、xformers、gsplat 等）前，先找现成的预编译 wheel/镜像/他人构建产物（GitHub release、ComfyUI/TRELLIS 社区仓库的 wheels 目录、HuggingFace 上的预编译包、crates.io/Docker Hub），允许为兼容预编译而调整 Python/torch/CUDA/镜像版本；只搜 PyPI 没找到不等于只能编译，必须再搜一轮社区。找不到才从源码编译，并记录编译耗时与架构列表。精确传输源文件，不上传整个仓库或秘密。验证实际解释器、二进制 ABI 和真实最小功能。
 3. **模型准备**：CPU 下载并验证固定 revision/组件；优先已验证 Volume、`modal-benchmark` Native Xet；缺失任务动态领取、批量 commit、独立回读再发布 ready。公开模型默认匿名；门禁显式授权。GPU 不重复下载/物化权重。
 4. **跨容器缓存**：区分 Volume 权重、宿主页缓存、文件级编译缓存、进程状态、Modal Memory Snapshot。用兼容性指纹、实际命中回执、独立容器验证；缓存存在不等于命中，新容器不等于后端冷。避免重复写入/全量复制；保留原生验证。
 5. **执行与扩缩容**：按工作负载选择 Function/Class、Server、Sandbox 或 Cluster；请求路由区域与计算区域分开，先做小载荷 RPC 与批处理对照。实验默认 `modal run` / `with app.run()`（main guard），单卡 min=0/max=1、短 scaledown、明确 timeout/retries=0。一次有界调用完成兼容热态试验；持久服务仅按请求部署。控制面/CPU 状态查询不触发 GPU health。扩容按剩余工作、启动延迟、费用、实际容器重叠判断；租约、原值及回退核验不可省略。
@@ -24,7 +24,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 8. **释放**：实验归档后退出 App context；授权取消仅针对精确所属 App ID。核对终态与所属容器均退出；查询失败报告未知，不盲目补开。部署服务 scale-to-zero 与停止部署分开；不影响其他任务，不删共享缓存。
 
 ## 3. 默认决策与反例
-- 选 GPU 比较同质量单位产出总费用，先通过真实硬件/兼容性门禁；不按单价或 GPU 名称排序。单卡算子研究交给专项 Skill。Modal 节点 CPU/RAM/PCIe/后端存储可能不同。
+- 选 GPU 比较同质量单位产出总费用，先通过真实硬件/兼容性门禁；不按单价或 GPU 名称排序。单卡算子研究交给专项 Skill。Modal 节点 CPU/RAM/PCIe/后端存储可能不同。**预编译优先于源码编译**：需要 CUDA 扩展时先找现成 wheel/镜像，为兼容预编译可调整依赖版本；只查 PyPI 就下“只能编译”的结论是错的（反例：ply2glb 的 nvdiffrast/cumesh/flex_gemm/o_voxel 不在 PyPI，却在 ComfyUI-Trellis2 等社区仓库有 Linux cp312 预编译 wheel，自编译花了一小时）。
 - Native Xet 为历史稳健基线；不要默认强制云厂商/区域、更多 Worker、Range 接管或慢节点替换。按缺失文件、启动成本、吞吐、区域倍率和实测决定；包默认与应用配置分开。
 - Volume V2 适合并行发布但不保证读速优于 V1。不同 writer 用独立路径；Volume 不是事务/分布式锁。关闭文件再 commit/reload；失败/丢回复重新核验，不合并有因果依赖的屏障。
 - 磁盘缓存跨容器复用与 Snapshot 是不同机制；只因某个引擎阶段缩短不能宣称 Modal 冷启动或费用下降。优先实测完整请求和资源占用。

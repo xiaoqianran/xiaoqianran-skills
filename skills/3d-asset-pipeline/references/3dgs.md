@@ -56,3 +56,18 @@
 - `apple/FLiTo` + `ml-flito`（ICLR 2027，研究许可）：一步图生 3DGS，体积 4.1 GB，H100/B200 0.2 s。
 - `gotoeasy/gsbox`（198★，GPL-3.0）：3DGS 格式转换/压缩/LOD CLI。
 - `eugene-kamenev/ply2glb`（MIT）、`spz-ecosystem/spz2glb`、`Anttwo/SuGaR`、`Anttwo/MILo`、`yanivw12/gs2mesh`。
+
+## 5. 预编译 wheel（优先于源码编译）
+
+FLiTo / TRELLIS.2 / ply2glb 的 CUDA 分支需要 `nvdiffrast`、`cumesh`、`flex_gemm`、`o_voxel`（都不在 PyPI）。**先找预编译 wheel，不要默认自己编译**：
+
+| 来源 | 覆盖 | 适配 |
+|---|---|---|
+| `visualbruno/ComfyUI-Trellis2` → `wheels/Linux/Torch291/`（还有 Torch270、Torch2110） | cumesh、nvdiffrast、flex_gemm、o_voxel（+ nvdiffrec_render） | cp312 + torch 2.9.1，Linux x86_64；与 ml-flito 的 pytorch 2.9.1 一致 |
+| `PRITHIVSAKTHIUR/prebuild-wheels-cp312` → `RTX_PRO_6000_Prebuild_Wheels/` | 同上 5 个 | cp312 + torch 2.11 + CUDA 13.0，RTX PRO 6000 |
+| `V-Sekai-archive/pixal3d-cuda-wheels` | 同 5 个 | sm_86 / sm_89 / sm_120，GitHub Actions 构建，用 `cuobjdump --list-elf` 验证 SASS |
+| `microsoft/TRELLIS.2` `o-voxel/`、`JeffreyXiang/CuMesh`、`FlexGEMM`、`NVlabs/nvdiffrast` | 源码 | 兜底：自编译（nvcc，多架构时每包数分钟；实测 nvdiffrast 7.6 分钟，cumesh >12 分钟） |
+
+- 用法：`pip install <raw-wheels-url>` 或下载 `.whl` 放进 Modal Image；装前核对 `cp3xx`、torch 版本与 GPU 架构（sm_80/86/89/90 的 L40S/A10G/H100 用 Torch291 或 V-Sekai 的 8x 包）。
+- 可以为了预编译 wheel 而调整 Python/torch/CUDA 版本（例如把 torch 固定到 2.9.1），这比从源码编译划算得多。
+- 许可：CuMesh、FlexGEMM、TRELLIS 为 MIT；nvdiffrast 为 NVIDIA 源码许可（非商用）；Apple 的权重仍是研究许可。
