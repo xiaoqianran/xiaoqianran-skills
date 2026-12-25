@@ -14,6 +14,7 @@ description: 统一图生 3D、网格与纹理优化、GLB 验收、资产交付
 - 默认保留原始 GLB；轻量预览是派生资产，不覆盖原件。检查数据来源与许可；不擅自公开资产。
 - **预编译优先**：需要 CUDA 扩展/自定义算子时，先找现成的预编译 wheel、镜像或他人构建产物；可以为了兼容预编译而适配 Python/torch/CUDA 版本。不到万不得已不从源码编译（编译常是分钟到小时级，见 3dgs.md 与 modal-runtime 的 image-gpu 规则）。
 - 使用用户指定的工作区及授权设备。新实验在独立目录完成，保护已有任务、未提交修改和生产服务。Modal 资源生命周期、费用与释放使用 `modal-runtime`，不重复实现。
+- **提交规范（阿里规范）**：git commit 用 `<type>(<scope>): <subject>`（feat/fix/docs/chore/refactor/test/build/ci），subject 中文；改完推送并回报 commit hash。
 
 ## 2. 工作流程
 

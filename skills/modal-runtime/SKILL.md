@@ -30,6 +30,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 - 磁盘缓存跨容器复用与 Snapshot 是不同机制；只因某个引擎阶段缩短不能宣称 Modal 冷启动或费用下降。优先实测完整请求和资源占用。
 - Functions 的排队/retry 与 Servers 的 503/429、应用层重试不同；best-effort affinity 不保证正确性，sticky session 不等于持久存储。GPU Cluster 的容器数按 cluster size 计。
 - 并发 HTTP、多个容器与真实并行工作分开；健康/模型查询可能触发 GPU 或刷新 idle。禁止为监控而保活。临时 autoscaler override 无可靠服务器 TTL 时硬终止可能残留，需恢复并核验。
+- **提交规范（阿里规范 / Angular 风格）**：所有 git commit 用 `<type>(<scope>): <subject>`，type ∈ feat/fix/docs/chore/refactor/test/perf/build/ci/style，subject 中文简洁；有改动的提交要推送（`git push origin <branch>`）并回报 commit hash 与推送结果。改完 skill/规范后同样按此提交推送。
 
 ## 4. 按需加载（不全读）
 | 任务 | 参考 |
