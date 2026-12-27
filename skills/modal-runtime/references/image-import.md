@@ -13,6 +13,13 @@
 5. Hugging Face `cr.hf.co` 是标准 OCI Registry（[HF 文档](https://huggingface.co/docs/hub/en/containers)）。专用 `hf containers pull` 的并行 Xet/块缓存收益不能归给 Modal 的普通 `Image.from_registry`；未压缩 tar 避免 gzip 解压但仍需解包和保存，可能增加传输字节。[PyTorch/vLLM 共同公告](https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/)明确区分专用客户端与普通 pull。自行构建可选择稳定 wheel/硬件对应预编译内核；`Image.run_commands(volumes=...)` 可独立保留包管理缓存，不是调整 Registry 解包 CPU 的接口。官方 `Image.from_registry` 未公开解包线程/CPU 调参。
 6. HF 模型权重仍走独立 CPU 下载器。modal-benchmark >=1.5.3 的 `cache_root` 按已解析清单隔离不同快照，独立下载器/进程并行；相同物理快照保留互斥/回读。不要把同一显式 `base` 当共享父目录，禁止为加速删除锁或在 GPU 中下载权重。
 
+## 长期构建原则（2026-12-27 确定）
+- **自主配置 + 上游预编译**：优先使用精简、自主锁定的 Modal Image 配方，安装官方 wheel 或原生二进制，不默认自行编译源码。满足同等功能、版本/ABI、稳定性且通过真实硬件验收后才切换；不因偏好否认上游 OCI。官方大镜像可保留作参考/回退，或用于暂时没有兼容预编译件的复杂环境（例如 cu134 显式 wheel index 路线尚待验证）。无论哪条配方，目标都是提前构建、共享、按不可变 Image ID 部署，而不是每次启动再安装。
+- **预编译不等于零 JIT**：wheel 内的原生算子、预编译 cubin/PTX 与运行时 Triton/torch.compile/FlashInfer 的编译、调优、CUDA Graph 捕获分开记录。发现实际依赖源码编译时视为明确例外；持久化编译缓存按引擎/依赖版本、CUDA/驱动 ABI、实际 SM、编译选项与模型/shape 等适用参数隔离，不盲目跨 GPU 共用。
+- **按真实芯片验收**：L4/L40S 为 SM89；RTX PRO 6000 为 SM120；B200 为 SM100；B300 为 SM103。Modal 的 B200+ 可能分配 B200 或 B300，且 B300 要求 CUDA 13.1+；同时支持两种硬件才开启该回退，记录实际 GPU、架构及驱动，不能仅凭 Blackwell 名称判断兼容。依据：[NVIDIA Compute Capability](https://developer.nvidia.com/cuda/gpus) · [Modal GPU](https://modal.com/docs/guide/gpu)。
+
+项目盘点（`modal-vllm-sglang` main `51fd9b2`）：25 个模型目录/默认或候选配置，非实测部署数量：14 自主配置（001、002、005、006、008、009、013、020、021、023、026、027、032、033），6 Tela 薄环境（010、011、016、017、018、019），5 重型 OCI（007、012、024、025、034）。007 当前实际 app 使用外部 SGLang 环境，013 FlashVSR 为 CUDA 基础镜像加源码编译的明确例外，不能把这些计数等同于纯 wheel 或全部已预编译。具体配置以项目当前源码和 [image-build-policy.md](https://github.com/xiaoqianran/modal-vllm-sglang/blob/main/docs/image-build-policy.md) 为准。
+
 ## 自有实测（2026-12-27，单轮，不作为通用默认）
 完整来源：[modal-vllm-sglang 的 image-build-policy.md](https://github.com/xiaoqianran/modal-vllm-sglang/blob/main/docs/image-build-policy.md)。工具：`tools.compare_environments`、`tools.compare_registry_imports`，默认 dry run；真机须明确授权。
 
@@ -27,7 +34,7 @@
 | vLLM 0.34.0 text | 官方 OCI 缓存命中 22.783s，wheel 构建 86.547s 且 CPU 导入通过 | 官方审计找不到 python 命令，未完成同条件 import（不是引擎失败）；FlashInfer 原生包内容有差异，不比较 GPU 性能或首次冷构建。 |
 | SGLang 1.0.1 | 官方 OCI 原始导入耗时408.56s，客户端断连前未取得完整最终回执/审计；uv 0.12.5 拒绝 cu134 backend | 暂保留官方环境；候选方案使用官方显式 wheel index 并保持原锁与哈希，尚未验证，不为通过安装擅自降级。 |
 
-以上三组共十个临时 CPU app 已停止，无 GPU。按实际依赖选择方案：普通 PyTorch/CPU/简单 Diffusers 优先精简锁定 wheel；vLLM/SGLang 等复杂 CUDA 引擎优先经过验证的官方环境（或完整复用的 Image ID），wheel 路线先完成版本、原生扩展和 GPU 真机验证再替换；不要将单轮首次观察或 CPU 软件包导入当作 GPU 冷启动/质量结论。
+以上三组共十个临时 CPU app 已停止，无 GPU。按实际依赖选择方案：普通 PyTorch/CPU/简单 Diffusers 优先精简锁定 wheel；vLLM/SGLang 等复杂 CUDA 引擎现有已验证环境先保留，优先评估自主锁定的官方预编译路线，完成版本、原生扩展和 GPU 真机验证才替换；不要将单轮首次观察或 CPU 软件包导入当作 GPU 冷启动/质量结论。
 
 所有上述完成的临时实验已退出；缺少可归属的 Modal 用量资料时，不填“真实 GPU 计费秒数”。独立记录原始日志、首/重复命中、容器 ID、区域、分段耗时、实际输入/产物与释放状态。若为比较首次新导入，必须承认共享层/平台缓存不可控，不按单轮结果宣称普遍优越。
 
