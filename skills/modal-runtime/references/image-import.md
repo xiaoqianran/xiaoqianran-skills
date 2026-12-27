@@ -22,7 +22,7 @@
 | OCI 导入拆分 | 12.217GB vLLM-Omni 0.34.0（52 gzip 层）base 266.45s，其中 copy ~13s、unpack156s、rootfs copy26.65s、save58.98s | copy 可能复用 blob；不能按尺寸/copy 时间推断网络传输速度。 |
 | 同一已构建 Image Named/ID | 名称解析 0.288s、ID 0.320s；另建 runtime env 层17.79s；网络阻断 CPU ready RPC26.007s，Python import20.625s | 都是原 Image 复用。CPU import 不证明 CUDA 扩展或 GPU 推理可用；没有模型加载。 |
 | 官方 vLLM 0.36 gzip/zstd | 41层，ordered rootfs diff IDs 相同；10.151/8.011GB，首次 SDK 导入 192.010/179.744s，重复 0.412/0.371s，ID 0.297/0.299s | 双 CPU 导入观察、未强制冷缓存；无 eStargz TOC，zstd 不是 eStargz。 |
-| HF Registry 元数据核验 | 官方 vLLM 0.34.0 同 Docker Hub config 与 rootfs；gzip 10.037GB、HF 未压缩 OCI tar 25.935GB，40层 | 仅 manifest/config 证明内容相同，不是速度实测。不能将 HF Xet 原生客户端的加速等同 Modal。 |
+| 官方 vLLM 0.34 Docker gzip/HF OCI tar | 40层、config 与 ordered diff IDs 相同；10.037/25.935GB，首次 SDK 导入 193.793/264.595s，重复 0.366/0.385s，ID 0.289/0.282s。builder 184.96/256.86s，transfer ~11/95s，unpack ~111/113s，copy15.06/10.36s，save39.38/32.28s | HF 此轮慢 70.802s（36.53%）；真实匿名 OCI 导入通过，无原生 Xet/eStargz 证据。跨 Registry/格式且缓存状态未知，不能归因于单一压缩算法。仅 CPU 镜像构建，无 GPU 或模型。 |
 
 所有上述完成的临时实验已退出；缺少可归属的 Modal 用量资料时，不填“真实 GPU 计费秒数”。独立记录原始日志、首/重复命中、容器 ID、区域、分段耗时、实际输入/产物与释放状态。若为比较首次新导入，必须承认共享层/平台缓存不可控，不按单轮结果宣称普遍优越。
 
