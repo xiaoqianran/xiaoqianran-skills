@@ -23,6 +23,11 @@
 | 同一已构建 Image Named/ID | 名称解析 0.288s、ID 0.320s；另建 runtime env 层17.79s；网络阻断 CPU ready RPC26.007s，Python import20.625s | 都是原 Image 复用。CPU import 不证明 CUDA 扩展或 GPU 推理可用；没有模型加载。 |
 | 官方 vLLM 0.36 gzip/zstd | 41层，ordered rootfs diff IDs 相同；10.151/8.011GB，首次 SDK 导入 192.010/179.744s，重复 0.412/0.371s，ID 0.297/0.299s | 双 CPU 导入观察、未强制冷缓存；无 eStargz TOC，zstd 不是 eStargz。 |
 | 官方 vLLM 0.34 Docker gzip/HF OCI tar | 40层、config 与 ordered diff IDs 相同；10.037/25.935GB，首次 SDK 导入 193.793/264.595s，重复 0.366/0.385s，ID 0.289/0.282s。builder 184.96/256.86s，transfer ~11/95s，unpack ~111/113s，copy15.06/10.36s，save39.38/32.28s | HF 此轮慢 70.802s（36.53%）；真实匿名 OCI 导入通过，无原生 Xet/eStargz 证据。跨 Registry/格式且缓存状态未知，不能归因于单一压缩算法。仅 CPU 镜像构建，无 GPU 或模型。 |
+| PyTorch 2.7.1/cu128 + Diffusers 0.33.1 | OCI/Slim+uv CPU 导入验收均通过，130/56 个 Python 包；首次观察 112.037/35.023s，重复 1.472/0.877s；Python 3.11.13/3.11.18 | 普通 PyTorch 环境可优先小型 wheel 方案；非全量依赖或 GPU ABI 等价，缓存状态未知。 |
+| vLLM 0.34.0 text | 官方 OCI 缓存命中 22.783s，wheel 构建 86.547s 且 CPU 导入通过 | 官方审计找不到 python 命令，未完成同条件 import（不是引擎失败）；FlashInfer 原生包内容有差异，不比较 GPU 性能或首次冷构建。 |
+| SGLang 1.0.1 | 官方 OCI 原始导入耗时408.56s，客户端断连前未取得完整最终回执/审计；uv 0.12.5 拒绝 cu134 backend | 暂保留官方环境；候选方案使用官方显式 wheel index 并保持原锁与哈希，尚未验证，不为通过安装擅自降级。 |
+
+以上三组共十个临时 CPU app 已停止，无 GPU。按实际依赖选择方案：普通 PyTorch/CPU/简单 Diffusers 优先精简锁定 wheel；vLLM/SGLang 等复杂 CUDA 引擎优先经过验证的官方环境（或完整复用的 Image ID），wheel 路线先完成版本、原生扩展和 GPU 真机验证再替换；不要将单轮首次观察或 CPU 软件包导入当作 GPU 冷启动/质量结论。
 
 所有上述完成的临时实验已退出；缺少可归属的 Modal 用量资料时，不填“真实 GPU 计费秒数”。独立记录原始日志、首/重复命中、容器 ID、区域、分段耗时、实际输入/产物与释放状态。若为比较首次新导入，必须承认共享层/平台缓存不可控，不按单轮结果宣称普遍优越。
 
