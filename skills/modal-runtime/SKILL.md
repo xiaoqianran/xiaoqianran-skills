@@ -16,6 +16,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 ## 2. 平台优化工作流
 1. **基线**：固定业务 workload/model revision/engine/image/quality，测控制面、排队、Image build/pull、容器 entry、应用初始化、首业务、热态、commit、交付、缩容尾部及累计资源秒数。独立阶段不可与嵌套 span 重复相加。
 2. **Image**：固定依赖，复用长期依赖层，隔离架构相关 Wheel 与常变代码。能在 CPU 构建则不占 GPU；GPU 构建/验证限必要步骤。**预编译优先（并核对三元组：Python ABI + torch 版本 + GPU 计算能力）**：安装 CUDA 扩展或自定义算子（nvdiffrast、cumesh、flex_gemm、o_voxel、flash-attn、xformers、gsplat 等）前，先找现成的预编译 wheel/镜像/他人构建产物（GitHub release、ComfyUI/TRELLIS 社区仓库的 wheels 目录、HuggingFace 上的预编译包、crates.io/Docker Hub），允许为兼容预编译而调整 Python/torch/CUDA/镜像版本；只搜 PyPI 没找到不等于只能编译，必须再搜一轮社区。找不到才从源码编译，并记录编译耗时与架构列表。精确传输源文件，不上传整个仓库或秘密。验证实际解释器、二进制 ABI 和真实最小功能。
+   - **部署与导入分离**：预构建完整引擎 Image，按依赖锁/平台/CUDA 复用版本化 Named Image 或已核对 ID；模型路径、版本与离线变量放运行时 env，代码/配置最后 copy=False，权重留 Volume。不要把首次 OCI 解包、重复 Image 解析、GPU 冷启动混算。具体 eStargz/HF Registry 方案与实测见 [image-import.md](references/image-import.md)。
 3. **模型准备**：CPU 下载并验证固定 revision/组件；优先已验证 Volume、`modal-benchmark` Native Xet；缺失任务动态领取、批量 commit、独立回读再发布 ready。公开模型默认匿名；门禁显式授权。GPU 不重复下载/物化权重。
 4. **跨容器缓存**：区分 Volume 权重、宿主页缓存、文件级编译缓存、进程状态、Modal Memory Snapshot。用兼容性指纹、实际命中回执、独立容器验证；缓存存在不等于命中，新容器不等于后端冷。避免重复写入/全量复制；保留原生验证。
 5. **执行与扩缩容**：按工作负载选择 Function/Class、Server、Sandbox 或 Cluster；请求路由区域与计算区域分开，先做小载荷 RPC 与批处理对照。实验默认 `modal run` / `with app.run()`（main guard），单卡 min=0/max=1、短 scaledown、明确 timeout/retries=0。一次有界调用完成兼容热态试验；持久服务仅按请求部署。控制面/CPU 状态查询不触发 GPU health。扩容按剩余工作、启动延迟、费用、实际容器重叠判断；租约、原值及回退核验不可省略。
@@ -39,6 +40,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 | CLI/SDK、RPC、区域、执行原语、停止 | [runtime.md](references/runtime.md) |
 | HF/Xet、Worker、Volume/ImageFS/对象存储 | [model-storage.md](references/model-storage.md) |
 | Image、Wheel、CPU/GPU、Cluster/RDMA | [image-gpu.md](references/image-gpu.md) |
+| OCI 导入、完整引擎 Image、Named/ID、gzip/zstd/eStargz、HF Registry | [image-import.md](references/image-import.md) |
 | 硬件 probe 与平台迁移验证 | [gpu-validation.md](references/gpu-validation.md) |
 | Modal 冷启动、跨容器缓存、Snapshot | [cold-start.md](references/cold-start.md) |
 | Functions/Servers/Sandboxes、扩缩容、恢复、交付 | [serving-delivery.md](references/serving-delivery.md) |
