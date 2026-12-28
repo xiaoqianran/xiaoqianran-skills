@@ -56,3 +56,27 @@ Function 的有效入口（2026-12-29 官方 guide）：`us-east`（默认，弗
 5. 完成后停精确测试 App 并验证 owned containers=[]；清空测试合成对象，保留原始数值与日志。已有其他任务的活动容器绝不能停止，也不能报告账户全部空。实际云端授权/SDK不支持则标明未验证，不用公开匿名接口规避权限。
 
 新区域实测完成后追加独立实验数据及代码版本；未验收前不将 ap-south 设为全仓库无条件默认。
+
+## 6. 区域路由真实 CPU A/B（2026-12-29）
+
+PC2、Modal 1.7.1、同一账号、Azure、CPU-only、真实 SDK `.remote()`；每组24次预热后的请求，总共144个热样本。相同 CPU 函数与小 payload；以下“计算不限”未约束实际容器位置，故是整条实际路径的对比，不是严格固定物理位置的路由因果实验。
+
+| routing_region | region | 实际 MODAL_REGION | 首次请求 s | 热 P50 ms | 热 P95 ms |
+|---|---|---|---:|---:|---:|
+| us-east | 不限 | us-east | 3.30 | 532.45 | 598.30 |
+| us-west | 不限 | us-east | 3.97 | 473.54 | 1139.79 |
+| eu-west | 不限 | ca | 4.25 | 689.89 | 1155.49 |
+| ap-south | 不限 | us-east | 5.89 | 926.65 | 1546.65 |
+
+第二个独立 A/B 保持 ap-south 路由，单独比较是否附加宽计算区域约束：
+
+| region | 实际计算区域 | 首次请求 s | 热 P50 ms | 热 P95 ms |
+|---|---|---:|---:|---:|
+| 不限 | us-east | 5.248 | 909.10 | 1367.55 |
+| ap | ap-south | 4.826 | 906.50 | 1017.03 |
+
+此轮 PC2 到 ap-south 的中位延迟并未获得改善：第一组比美东慢约74%；第二组约束 `region="ap"` 后中位仅下降约0.3%，P95下降约25.6%，同时计算地域倍率1.15。不能由单轮数据断言孟买入口普遍慢或地理共置无效。**保留美东默认**，按真实客户端线路试选近端入口；不要为这点中位改善直接支付长期计算区域溢价。
+
+HTTP 对照：PC2 系统代理与直接连接、已授权 JP 客户端都未获得可用 HTTP 样本；独立新建正式部署的默认/显式美东/孟买三臂均 ReadTimeout（25.71/25.69/26.03s）。默认也失败，因此不能归咎于 ap-south 或把 SDK RPC 数值冒充 HTTP。不要继续扩大成本，先排查 HTTP 入口链路。
+
+实现：[modal-vllm-sglang 独立路由分支，954310c](https://github.com/xiaoqianran/modal-vllm-sglang/tree/feat/modal-routing-region-1229)。93项回归、43子测试通过；只给独立活跃 LLM HTTP 服务提供经验证的显式区域配置与不同身份的新入口，不修改现有 production URL；包含 `benchmarks.modal_routing_rpc --mode routes|placement --output ...` 复测入口（offline help/compile 已检验，144个样本来自对应原始真实脚本，未额外重跑）。7个临时 App 均 stopped、所属容器为空、无 GPU、命名 Volume 无改变；另有其他任务 CPU 容器未触碰。原始结果和清理证据保存在 PC2。
