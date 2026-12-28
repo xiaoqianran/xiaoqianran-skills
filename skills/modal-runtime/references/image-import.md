@@ -39,3 +39,21 @@
 所有上述完成的临时实验已退出；缺少可归属的 Modal 用量资料时，不填“真实 GPU 计费秒数”。独立记录原始日志、首/重复命中、容器 ID、区域、分段耗时、实际输入/产物与释放状态。若为比较首次新导入，必须承认共享层/平台缓存不可控，不按单轮结果宣称普遍优越。
 
 官方补充：[ImageFS](https://modal.com/blog/jono-containers-talk) · [Images](https://modal.com/docs/guide/images) · [Builder 迁移（2026.10）](https://modal.com/docs/guide/migrate-image-builder) · [Named Images](https://modal.com/docs/guide/named-images) · [SDK Image](https://modal.com/docs/sdk/py/latest/Image) · [Snapshot](https://modal.com/docs/guide/memory-snapshots) · [Billing](https://modal.com/docs/guide/billing)。
+
+## Lumine2 SASH 预编译 A/B（2026-12-29）
+
+来源：[modal-vllm-sglang 对照分支 3a01656](https://github.com/xiaoqianran/modal-vllm-sglang/tree/3a01656c0c8d653013c1e0c54f75f09cb0427aa1)。官方 SASH 固定源码 0faaf2ad8dc688fd5b193726e64d4433900103c0，LumineResearch/Lumine2 checkpoint 64536d015fde3c5b519b05b314ada4c64beb646f，11文件 / 19,326,378,362 B，modal-benchmark 4 CPU writer 43.063s。两次单 PRO6000、Python3.13.17 / Torch2.12.0+cu130、官方 FP8 KV/MTP/128K，合成首帧及12热轮内容 SHA 一致，各一轮，不是同一物理 GPU UUID；benchmark worker SHA一致。
+
+| 配方 | CPU 构建 / 预检 | 真实 GPU（容器内端到端直接动作） |
+|---|---|---|
+| SASH 官方 portable | 复用基础层依赖层9.89s，官方 imports-only通过 | 首318.341ms，热P50 72.6065/P95 85.036ms，初始化84.044s，峰14915MiB |
+| SASH 预编译 wheels（FA2 + native causal） | 复用基础层新增FA2 36.01s、causal 5.75s、imports17.31s、env2.15s，合计61.22s；CLI完整87.989s，原生双扩展导入通过 | 首269.636ms，热P50 66.8585/P95 76.069ms，初始化81.053s，峰14827MiB |
+| 默认 Linux 源码 | 已编译 causal-conv1d，FlashAttention 仍未完成，18m22s 主动停止；不是完整耗时 | 未进行 |
+| [社区 Docker 打包](https://github.com/LumineResearch/Lumine2/pull/20) | 官方维护者建议独立社区维护；fork Dockerfile 实际排除两扩展使用 portable，未找到可直接拉取的发布镜像 | 与 portable 同核心路线，不另称四套引擎 |
+
+预编译候选实际使用：
+- [mjun0812 FlashAttention v0.9.17](https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/tag/v0.9.17) ：`flash_attn-2.8.3+cu130torch2.12-cp313-cp313-linux_x86_64.whl`，SHA256 `65396c44e7e4ad10d7a427eccdd7ddaca6ea3dde148dd5ea5cac15a00bc089ae`。
+- [Astral causal-conv1d v1.6.2.post1-r2](https://github.com/astral-sh-build/build-causal-conv1d/releases/tag/v1.6.2.post1-r2) ：`causal_conv1d-1.6.2.post1+cu.13.0.torch.2.12-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl`，SHA256 `c1c555dde821b7aa5be4b8a766093cbcda6d54e088986803d8da83d008606421`；其构建 Torch2.12.1、metadata 2.12.*，不能仅靠版本名证明 ABI；本次2.12.0 CPU导入、PRO6000真实内核与动作通过才是运行证据。
+- portable 不需要编译 FA2/causal，仍保留原生 SM120 CuTeDSL FP8 paged prefill 和主模型 decode，使用官方替代 attention/conv 路径。源码与 Docker 构建不等于现成 OCI；优先查 GitHub Releases、Astral GPU index、可审计社区构建，核对精确 Python/Torch/CUDA/SM、SHA、原生导入和 GPU smoke，不盲信包名或下载量。
+
+此轮 wheels 热P50下降7.92%、P95下降10.55%，首轮下降15.30%；同一型号不同物理卡、仅单轮，且动作 token 数233/230、无长思考、无真实公网传输，不能推为统计因果结论或游戏长期速度。新部署显式优先 `--profile sash-wheels`；保留原 bare selector portable 避免改变既有App身份/URL，portable 为最快CPU构建及可靠回退。全部独立测试App已 stopped、所有测试容器释放；两次各一张GPU。不要因一次对比重新启动额外GPU或替换生产环境。
