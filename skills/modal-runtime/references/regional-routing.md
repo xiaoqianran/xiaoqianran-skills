@@ -80,3 +80,21 @@ PC2、Modal 1.7.1、同一账号、Azure、CPU-only、真实 SDK `.remote()`；�
 HTTP 对照：PC2 系统代理与直接连接、已授权 JP 客户端都未获得可用 HTTP 样本；独立新建正式部署的默认/显式美东/孟买三臂均 ReadTimeout（25.71/25.69/26.03s）。默认也失败，因此不能归咎于 ap-south 或把 SDK RPC 数值冒充 HTTP。不要继续扩大成本，先排查 HTTP 入口链路。
 
 实现：[modal-vllm-sglang 独立路由分支，954310c](https://github.com/xiaoqianran/modal-vllm-sglang/tree/feat/modal-routing-region-1229)。93项回归、43子测试通过；只给独立活跃 LLM HTTP 服务提供经验证的显式区域配置与不同身份的新入口，不修改现有 production URL；包含 `benchmarks.modal_routing_rpc --mode routes|placement --output ...` 复测入口（offline help/compile 已检验，144个样本来自对应原始真实脚本，未额外重跑）。7个临时 App 均 stopped、所属容器为空、无 GPU、命名 Volume 无改变；另有其他任务 CPU 容器未触碰。原始结果和清理证据保存在 PC2。
+
+## 7. 后续 HTTP 对照与媒体下载（2026-12-29）
+
+第 6 节的超时仅适用于早期实验。后续 PC2 用 HTTPX（trust_env=False）访问临时 CPU Web Function，三组共 132 次鉴权请求成功。每个入口每组一次首请求、十次热请求。以下为热 P50（毫秒），与 SDK RPC 分开统计。
+
+| 计算区域 | us-east 入口 | us-west 入口 | eu-west 入口 | ap-south 入口 |
+|---|---:|---:|---:|---:|
+| 不限，实际落点不同 | 498 | 380 | 274.5 | 302.5 |
+| us-east | 308.5 | 979.5 | 358.5 | 537 |
+| ap-south | 481 | 447 | 383 | 178.5 |
+
+[完整 HTTP 数据](https://github.com/xiaoqianran/modal-vllm-sglang/blob/899a5b6b79c8f4ef40e8301fcd57b7921944adbf/docs/modal-routing.md) · [视频逐轮数据](https://github.com/xiaoqianran/modal-vllm-sglang/blob/899a5b6b79c8f4ef40e8301fcd57b7921944adbf/docs/cloudflare-media.md)
+
+### PC2 的线路选择（2026-12-29）
+
+- **小请求**。计算固定美东时，美东入口热 P50 为 308.5 ms，孟买为 537 ms。计算固定孟买时，美东为 481 ms，孟买为 178.5 ms。保留现有入口，新服务先按实际计算位置选候选区。单改 `routing_region` 无额外区域费。指定计算区域时，宽区域按 1.15 倍、窄区域按 1.75 倍计费。不要把 Modal Server 与 Web Function 的架构差异计入换区收益。
+- **视频下载**。本轮 PC2 原生连接使用中国出口（CN）直连 Cloudflare，命中私有 R2 时由 Cloudflare 返回视频，未命中时由 Worker 从 Modal 存储取回。SDK 会话经代理显示美国出口（US），两者当时均接入 LAX。清单请求和回退下载仍可走 SDK。无需全局关闭代理，修改 Function 入口也不会改变这条 R2 线路。
+- **稳定性**。未启用 Argo。R2 已有缓存，215,049,011 字节视频每组冷、热各三次，均校验 SHA-256。四路双栈预热后，冷连接首个有效响应头中位数从 3142 降至 2152 ms，整文件冷、热中位速度分别从 21.14、23.17 提至 22.34、25.21 MB/s。最慢一次仅 16.04 MB/s，尚未稳定达到 30–50 MB/s。冷连接指新客户端进程，不能据此推算回源耗时。
