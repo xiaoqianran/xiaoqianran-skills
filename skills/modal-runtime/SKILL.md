@@ -19,7 +19,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
    - **部署与导入分离**：预构建完整引擎 Image，按依赖锁/平台/CUDA 复用版本化 Named Image 或已核对 ID；模型路径、版本与离线变量放运行时 env，代码/配置最后 copy=False，权重留 Volume。不要把首次 OCI 解包、重复 Image 解析、GPU 冷启动混算。具体 eStargz/HF Registry 方案与实测见 [image-import.md](references/image-import.md)。
 3. **模型准备**：CPU 下载并验证固定 revision/组件；优先已验证 Volume、`modal-benchmark` Native Xet；缺失任务动态领取、批量 commit、独立回读再发布 ready。公开模型默认匿名；门禁显式授权。GPU 不重复下载/物化权重。
 4. **跨容器缓存**：区分 Volume 权重、宿主页缓存、文件级编译缓存、进程状态、Modal Memory Snapshot。用兼容性指纹、实际命中回执、独立容器验证；缓存存在不等于命中，新容器不等于后端冷。避免重复写入/全量复制；保留原生验证。
-5. **执行与扩缩容**：按工作负载选择 Function/Class、Server、Sandbox 或 Cluster；请求路由区域与计算区域分开，先做小载荷 RPC 与批处理对照。实验默认 `modal run` / `with app.run()`（main guard），单卡 min=0/max=1、短 scaledown、明确 timeout/retries=0。一次有界调用完成兼容热态试验；持久服务仅按请求部署。控制面/CPU 状态查询不触发 GPU health。扩容按剩余工作、启动延迟、费用、实际容器重叠判断；租约、原值及回退核验不可省略。
+5. **执行与扩缩容**：按工作负载选择 Function/Class、Server、Sandbox 或 Cluster；请求路由区域与计算区域分开；Function 与 Server 的 routing_region 选项和 SDK 调用限制不同，存量 Function 的路由迁移须创建新身份，先做小载荷 RPC/HTTP 对照。见 [regional-routing.md](references/regional-routing.md)。实验默认 `modal run` / `with app.run()`（main guard），单卡 min=0/max=1、短 scaledown、明确 timeout/retries=0。一次有界调用完成兼容热态试验；持久服务仅按请求部署。控制面/CPU 状态查询不触发 GPU health。扩容按剩余工作、启动延迟、费用、实际容器重叠判断；租约、原值及回退核验不可省略。
 6. **Snapshot**：使用独立、授权的部署（官方 Memory Snapshot 需要部署）；按业务与硬件实测 off/on × warmup off/on；记录捕获、恢复、miss、自然缩容、首业务、热态、资源秒数。CPU snapshot 不保存 GPU 权重；不能将 post hook 耗时当完整 restore。引擎内部 warmup 内容由专项 Skill 确定；固定正式业务质量。
 7. **任务与交付**：冻结 intent/attempt、记录 call/receipt；不确定提交先查询而非重发。原始产物先 commit，再发布校验凭证并独立回读。大结果走 Volume/HF/R2，小指标直接 JSON；CPU 独立完成传输、归档、衍生和恢复，不让 GPU 等待外部网络。交付失败不重新推理。
 8. **释放**：实验归档后退出 App context；授权取消仅针对精确所属 App ID。核对终态与所属容器均退出；查询失败报告未知，不盲目补开。部署服务 scale-to-zero 与停止部署分开；不影响其他任务，不删共享缓存。
@@ -38,6 +38,7 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 |---|---|
 | 官方文档索引（llms.txt，按主题定位后读取） | https://modal.com/docs/llms.txt（镜像：`xiaoqianran/modal-docs`） |
 | CLI/SDK、RPC、区域、执行原语、停止 | [runtime.md](references/runtime.md) |
+| Function/Server 地域路由、费用、低延迟 HTTP、实测与安全迁移 | [regional-routing.md](references/regional-routing.md) |
 | HF/Xet、Worker、Volume/ImageFS/对象存储 | [model-storage.md](references/model-storage.md) |
 | Image、Wheel、CPU/GPU、Cluster/RDMA | [image-gpu.md](references/image-gpu.md) |
 | OCI 导入、完整引擎 Image、Named/ID、gzip/zstd/eStargz、HF Registry | [image-import.md](references/image-import.md) |
