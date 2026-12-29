@@ -57,3 +57,23 @@
 - portable 不需要编译 FA2/causal，仍保留原生 SM120 CuTeDSL FP8 paged prefill 和主模型 decode，使用官方替代 attention/conv 路径。源码与 Docker 构建不等于现成 OCI；优先查 GitHub Releases、Astral GPU index、可审计社区构建，核对精确 Python/Torch/CUDA/SM、SHA、原生导入和 GPU smoke，不盲信包名或下载量。
 
 此轮 wheels 热P50下降7.92%、P95下降10.55%，首轮下降15.30%；同一型号不同物理卡、仅单轮，且动作 token 数233/230、无长思考、无真实公网传输，不能推为统计因果结论或游戏长期速度。新部署显式优先 `--profile sash-wheels`；保留原 bare selector portable 避免改变既有App身份/URL，portable 为最快CPU构建及可靠回退。全部独立测试App已 stopped、所有测试容器释放；两次各一张GPU。不要因一次对比重新启动额外GPU或替换生产环境。
+
+## 增量编译与可复用构建（2026-12-29）
+
+原则：**只重建发生变化的层或原生扩展，不要因为一次业务修改重新编译整个引擎。** 保留已经验收的完整配方、锁文件、上游源码 commit、wheel SHA256 和运行时指纹；升级时创建新版本，旧版本继续作为回退。
+
+```text
+固定 OS / Python / CUDA / Torch 基础层
+  ├─ 独立预编译扩展 A（FA2）
+  ├─ 独立预编译扩展 B（causal-conv1d）
+  └─ 引擎依赖及原生导入预检
+      → 发布不可变 Image ID / 版本化名称
+      → 挂载本次业务源码、配置和独立权重 Volume
+      → GPU 首次 JIT / 调优（独立兼容缓存）
+```
+
+- **构建层**：将稳定、耗时的系统/框架依赖前置；每个大扩展尽量独立安装和验证。Modal 按层缓存，前层变化可能使后续层失效；若需要真正独立重建 A/B，分别构建并保存可验证的 wheel，再在最终 Image 中组合，而不是误认为线性镜像层是相互独立的。业务代码、prompt、模型参数变化不应触发依赖重编译；只有确需构建时读取的源码才提前复制。
+- **原生扩展**：先搜索匹配的上游 release/wheel；没有兼容件才在 CPU builder 按目标 SM 交叉编译必要的扩展。使用稳定源码/编译器、Python ABI、Torch/CUDA、SM、C++ ABI、编译标志和依赖哈希构成缓存键，保存 wheel、manifest、构建日志和 SHA256；允许按扩展并行构建，但同一键只允许一个写入者，失败/半成品不可发布。CPU 验证不代替 GPU 原生 smoke。ccache/sccache 等是可评估的源码构建加速手段，尚未在本次对比验证。
+- **运行时缓存**：将 Triton/Inductor/FlashInfer 等实际支持的 JIT、调优缓存与 Image 构建缓存区分开；按实际 GPU SM、驱动/工具链、引擎版本、模型指纹和影响编译的 shape/精度隔离。预热完成后再提交持久缓存和校验清单；新容器回读并验证命中，失效时只重建受影响项。不得跨未经验证的 GPU 架构或复用不完整缓存；GPU Snapshot 是另一层优化，不等于增量编译。
+- **测量**：分别报告新增构建层、首次完整构建、重复构建缓存命中、GPU 初始化和热推理；记录未命中原因。Lumine2 本轮验证了复用基础层后的 portable 依赖层 9.89s 与 wheels 新增层合计 61.22s；源码路径 18m22s 时主动停止，非完整构建耗时。wheels 热态 P50 66.8585ms、portable 72.6065ms。不能把这些结果当作同条件全量冷构建或 ccache 增量编译提速的证据。
+- **保留已验收配置**：Lumine2 新部署优先显式 `sash-wheels`；保留 `sash-portable` 和 `sash-source` 供回退/研究，保留原 bare selector 及既有 App 身份。此策略不自动切换生产或申请新的 GPU。
