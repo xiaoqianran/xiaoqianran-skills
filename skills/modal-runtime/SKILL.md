@@ -51,6 +51,9 @@ description: 优化 Modal 云平台的运行效率、稳定性和成本。用于
 | 官方/企业/自有证据及缺口 | [project-evidence.md](references/project-evidence.md) |
 | 设计、计时、可观测性、成本与数据查询 | [benchmarking.md](references/benchmarking.md)、[benchmark-data.csv](references/benchmark-data.csv) |
 
+
+- **Modal 654 实测（2026-12-29）**：先 [Sticky Sessions CPU 10/10](https://github.com/xiaoqianran/modal-vllm-sglang/commit/af162089431d68ea95af977c139f57a3592f2be1)，再 [Function 3/3 & SASH Server 单 PRO6000 19/19](https://github.com/xiaoqianran/modal-vllm-sglang/commit/1c3f98cceff4838f653c6e2097c7c7d58177c48c)；原生热 P50 63.561ms，公网经 PC2 代理 P50 392.435ms，确定持锁后真实409，reset 清 KV/episode 但非跨 owner 清理。普通授权 Bearer 不带/错误401、正确请求受保护 CPU Tasks /openapi.json 200；SDK start 和专用 session token 独立通过。最后 [GPU Snapshot 实验](https://github.com/xiaoqianran/modal-vllm-sglang/commit/3477b759ce4ac005001aa4bf772972af57d6802a) 首容器真实20/20，初始化屏障证明无 owner/请求/持锁，首 ready142.349s，原生 pre98.119s、post-hook port0.277s；平台日志仅开始 Creating GPU memory snapshot，TaskGetInfo snapshot_behavior UNSPECIFIED，**未证明捕获完成或新容器恢复**，未启动第2次，不能称0.277s是快照恢复延迟。GPU Snapshot默认关闭。全部实验App已停止、容器空。开发/验收仅用已有授权的 Modal CLI/官方 SDK，不用Chrome DevTools或网页登录。Windows CLI若系统代理已启用但SDK RPC失败，检查官方 `modal[api-proxy-support]`（1.7.1）及复用现有代理的临时进程 HTTP_PROXY/HTTPS_PROXY、PYTHONUTF8/PYTHONIOENCODING=utf-8；不改全局代理，不输出凭据。
+
 ## 5. 验收与报告
 - 记录 source/config/image/model revision、workspace（无凭据）、实际硬件/driver、App/call/container/capture ID、资源配置、原始日志、分段时延、独立样本数、质量、费用或估算、产物凭证与释放状态。
 - 区分官方量化实验、官方生产统计、客户自报、文档能力、历史自有实测、本地实测、模拟、费用估算和待验证假设。只复用同口径历史数据；不因单轮胜出改通用默认。无新假设不重复花钱。引擎性能数据不作为平台归因证明。
